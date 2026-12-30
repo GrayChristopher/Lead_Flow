@@ -1,0 +1,111 @@
+LEAD SCORING AND ROUTING SUMMARY
+Synthetic sample run. Figures are not real business results.
+As of: 2026-12-15T18:00:00+00:00
+Leads processed: 48
+Accounts processed: 18
+MQA accounts: 7
+
+Stage distribution
+  SAL: 5
+  MQA: 21
+  MQL: 5
+  Raw: 17
+
+Routing distribution
+  Morgan Ellis: 7
+  Nurture: 7
+  Sam Ortiz: 6
+  Jordan Hale: 5
+  Amira Solberg: 5
+  Riley Okonkwo: 4
+  Kenji Watanabe: 4
+  Priya Shah: 4
+  Casey Nguyen: 3
+  Data Quality Review: 2
+  Sofia Alvarez: 1
+
+Routing rules
+  account_owner: 23
+  named_account: 11
+  nurture: 7
+  round_robin: 3
+  sla_reroute: 2
+  data_quality_review: 2
+
+Snapshot SLA (hours open at as_of)
+  on_track: 23
+  n/a: 17
+  breached: 5
+  at_risk: 3
+
+Data quality
+  ok: 36
+  incomplete: 10
+  review: 2
+  records with issues or unknown fields: 12
+  examples:
+    L-001: unknown: employee_band, revenue_band
+    L-002: unknown: employee_band
+    L-008: unknown: revenue_band
+    L-011: unknown: revenue_band
+    L-015: unknown: employee_band
+    L-016: unknown: employee_band
+    L-018: unknown: employee_band
+    L-023: unknown: industry
+
+MQA accounts
+  ACC-001 Northwind Analytics: score 105.87 (2 engaged contacts)
+  ACC-002 Helios Freight: score 106.42 (3 engaged contacts)
+  ACC-003 Pinnacle Health Systems: score 90.0 (2 engaged contacts)
+  ACC-004 Cobalt Ledger: score 109.37 (4 engaged contacts)
+  ACC-010 Nimbus Logistics: score 99.84 (3 engaged contacts)
+  ACC-015 Harbor Mutual: score 113.34 (5 engaged contacts)
+  ACC-018 Summit Care Network: score 91.31 (2 engaged contacts)
+
+SCORING BACKTEST
+Synthetic backtest. Not real pipeline, conversion, or revenue.
+Leads evaluated: 240
+Opportunity base rate: 48.8%
+
+Conversion by score band
+  0-39: n=78 opp=7 won=1 rate=9.0% lift=0.18
+  40-54: n=99 opp=56 won=10 rate=56.6% lift=1.16
+  55-74: n=59 opp=50 won=28 rate=84.8% lift=1.74
+  75+: n=4 opp=4 won=1 rate=100.0% lift=2.05
+
+MQL threshold 55.0: precision=85.7% recall=46.2% f1=0.6
+Recommended threshold by F1: 45 (precision=75.2% recall=80.3% f1=0.7769)
+
+Calibration notes
+  - Person scores are ranking scores, not probabilities.
+  - A score of 70 does not mean a 70 percent chance of opportunity creation.
+  - Use score bands and observed conversion to judge whether the ranking is useful.
+  - If higher bands do not convert better than lower bands, retune fit or engagement weights.
+  - Threshold choice is a capacity decision: higher precision usually lowers recall.
+  - The recommended threshold prefers F1 among cuts that keep precision at or above 0.75.
+
+INBOUND DAY SIMULATION
+Synthetic inbound-day simulation. Not real speed-to-lead results.
+Inbound-day speed-to-lead SLA: minutes from arrival to assignment
+This clock is not the snapshot SLA chart. Snapshot SLA measures hours open at as_of.
+Inbound leads: 47
+Sales-ready leads: 31
+Median speed-to-lead: 5 min
+Average speed-to-lead: 76 min
+SLA attainment: 100.0%
+SLA at risk: 3.2%
+SLA breach rate: 0.0%
+SLA rescues: 2
+Follow-the-sun assignments: 3
+Load imbalance (max-min): 6
+
+Load by rep
+  Amira Solberg: 5
+  Casey Nguyen: 3
+  Jordan Hale: 5
+  Maya Chen: 4
+  Morgan Ellis: 4
+  Priya Shah: 7
+  Riley Okonkwo: 4
+  Sam Ortiz: 6
+  Sofia Alvarez: 1

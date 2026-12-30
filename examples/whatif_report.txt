@@ -1,0 +1,29 @@
+WHAT-IF CONFIG COMPARISON
+What-if comparison on synthetic sample data. Not a production forecast.
+
+Stage delta (candidate - baseline)
+  MQA: +1
+  MQL: -1
+  Raw: +2
+  SAL: -2
+
+Routing rule delta
+  account_owner: +0
+  data_quality_review: +0
+  named_account: +0
+  nurture: +1
+  round_robin: -1
+  sla_reroute: +0
+
+Owner / queue delta
+  Amira Solberg: -1
+  Casey Nguyen: +0
+  Data Quality Review: +0
+  Jordan Hale: +0
+  Kenji Watanabe: +0
+  Morgan Ellis: +0
+  Nurture: +1
+  Priya Shah: +0
+  Riley Okonkwo: +0
+  Sam Ortiz: +0
+  Sofia Alvarez: +0

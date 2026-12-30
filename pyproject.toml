@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lead-scoring-routing-engine"
+version = "1.0.0"
+description = "Config-driven B2B lead scoring, account matching, routing, and backtesting"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Christopher Gray" }]
+keywords = [
+  "marketing-operations",
+  "revops",
+  "lead-scoring",
+  "lead-routing",
+  "demand-generation",
+  "abm",
+  "mql",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/GrayChristopher/lead-scoring-routing-engine"
+Repository = "https://github.com/GrayChristopher/lead-scoring-routing-engine"
+Issues = "https://github.com/GrayChristopher/lead-scoring-routing-engine/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6"]
+
+[project.scripts]
+lead-engine = "lead_engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lead_engine*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.coverage.run]
+source = ["lead_engine"]
+omit = ["lead_engine/__main__.py"]

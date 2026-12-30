@@ -1,0 +1,21 @@
+SCORING BACKTEST
+Synthetic backtest. Not real pipeline, conversion, or revenue.
+Leads evaluated: 240
+Opportunity base rate: 48.8%
+
+Conversion by score band
+  0-39: n=78 opp=7 won=1 rate=9.0% lift=0.18
+  40-54: n=99 opp=56 won=10 rate=56.6% lift=1.16
+  55-74: n=59 opp=50 won=28 rate=84.8% lift=1.74
+  75+: n=4 opp=4 won=1 rate=100.0% lift=2.05
+
+MQL threshold 55.0: precision=85.7% recall=46.2% f1=0.6
+Recommended threshold by F1: 45 (precision=75.2% recall=80.3% f1=0.7769)
+
+Calibration notes
+  - Person scores are ranking scores, not probabilities.
+  - A score of 70 does not mean a 70 percent chance of opportunity creation.
+  - Use score bands and observed conversion to judge whether the ranking is useful.
+  - If higher bands do not convert better than lower bands, retune fit or engagement weights.
+  - Threshold choice is a capacity decision: higher precision usually lowers recall.
+  - The recommended threshold prefers F1 among cuts that keep precision at or above 0.75.

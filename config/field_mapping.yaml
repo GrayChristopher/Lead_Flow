@@ -1,0 +1,26 @@
+# Example production field mapping. No live CRM calls are made from this repo.
+marketo:
+  person_score: leadScore
+  fit_score: demographicScore
+  engagement_score: behaviorScore
+  lifecycle_stage: leadStatus
+  mql_threshold_program: Scoring.MQL Threshold
+  recycle_program: Scoring.Recycle and Decay
+salesforce:
+  lead_score: Lead.Lead_Score__c
+  fit_score: Lead.Fit_Score__c
+  engagement_score: Lead.Engagement_Score__c
+  lifecycle_stage: Lead.Status
+  account_score: Account.Account_Score__c
+  account_stage: Account.ABM_Stage__c
+  routing_owner: Lead.OwnerId
+  routing_audit: Lead.Routing_Audit__c
+  sla_status: Lead.SLA_Status__c
+leandata:
+  matched_account: LeanData__Reporting_Matched_Account__c
+  routing_action: LeanData__Routing_Action__c
+  round_robin_pool: LeanData__Round_Robin_Pool__c
+intent:
+  demandbase_surge: Account.Demandbase_Intent_Surge__c
+  sixsense_buying_stage: Account.X6sense_Buying_Stage__c
+  intent_as_of: Account.Intent_As_Of__c
