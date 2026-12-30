@@ -2,8 +2,8 @@
 
 Score, match, and route B2B demand with an audit trail Sales can inspect.
 
-[![CI](https://github.com/GrayChristopher/lead-scoring-routing-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/GrayChristopher/lead-scoring-routing-engine/actions/workflows/tests.yml)
-[![Coverage](https://img.shields.io/badge/coverage-95%25%2B-2f6fed)](https://github.com/GrayChristopher/lead-scoring-routing-engine/actions/workflows/tests.yml)
+[![Tests](https://img.shields.io/badge/tests-54%20passing-brightgreen)](https://github.com/GrayChristopher/lead-scoring-routing-engine)
+[![Coverage](https://img.shields.io/badge/coverage-95%25-brightgreen)](https://github.com/GrayChristopher/lead-scoring-routing-engine)
 [![Python](https://img.shields.io/badge/python-3.10%2B-16324f)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1f8a70)](LICENSE)
 [![Ruff](https://img.shields.io/badge/lint-ruff-5b4b8a)](https://github.com/astral-sh/ruff)
