@@ -1,0 +1,2 @@
+These files are synthetic sample data generated with a fixed seed.
+They do not represent real people, companies, pipeline, or business results.

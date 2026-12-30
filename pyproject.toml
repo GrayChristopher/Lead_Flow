@@ -1,0 +1,13 @@
+[project]
+name = "lead-scoring-routing-engine"
+version = "1.0.0"
+description = "Config-driven B2B lead scoring, account matching, and routing engine"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

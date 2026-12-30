@@ -1,0 +1,62 @@
+sla_hours:
+  SAL: 4
+  MQA: 8
+  MQL: 24
+  Raw: null
+
+named_accounts:
+  - account_id: ACC-001
+    owner: Morgan Ellis
+    reason: Named enterprise account, West
+  - account_id: ACC-002
+    owner: Riley Okonkwo
+    reason: Named enterprise account, East
+  - account_id: ACC-003
+    owner: Morgan Ellis
+    reason: Strategic ABM account
+
+territories:
+  - name: NA Enterprise
+    regions: [NA]
+    segments: [Enterprise]
+    pod: na_enterprise
+  - name: NA Mid-Market
+    regions: [NA]
+    segments: [Mid-Market]
+    pod: na_midmarket
+  - name: EMEA
+    regions: [EMEA]
+    segments: [Enterprise, Mid-Market]
+    pod: emea
+  - name: APAC
+    regions: [APAC]
+    segments: [Enterprise, Mid-Market]
+    pod: apac
+
+pods:
+  na_enterprise:
+    owners:
+      - name: Jordan Hale
+        capacity: 6
+      - name: Priya Shah
+        capacity: 6
+  na_midmarket:
+    owners:
+      - name: Sam Ortiz
+        capacity: 8
+      - name: Casey Nguyen
+        capacity: 8
+  emea:
+    owners:
+      - name: Amira Solberg
+        capacity: 6
+      - name: Luca Brenner
+        capacity: 6
+  apac:
+    owners:
+      - name: Kenji Watanabe
+        capacity: 3
+
+fallback_queue: Unassigned / RevOps Review
+review_queue: Data Quality Review
+nurture_queue: Nurture
