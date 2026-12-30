@@ -1,0 +1,110 @@
+as_of: "2026-12-15T18:00:00Z"
+
+fit:
+  max_points: 50
+  industry:
+    Software: 12
+    Financial Services: 11
+    Healthcare: 10
+    Manufacturing: 9
+    Logistics: 8
+    Retail: 6
+    Education: 3
+    Other: 2
+  employee_band:
+    "1-50": 2
+    "51-200": 6
+    "201-1000": 10
+    "1001-5000": 12
+    "5000+": 10
+  revenue_band:
+    "<10M": 2
+    "10-50M": 5
+    "50-250M": 8
+    "250M-1B": 10
+    "1B+": 9
+  region:
+    NA: 6
+    EMEA: 5
+    APAC: 4
+    LATAM: 3
+  seniority:
+    C-Level: 8
+    VP: 8
+    Director: 7
+    Manager: 4
+    Individual Contributor: 2
+  persona:
+    Economic Buyer: 6
+    Champion: 6
+    Technical Evaluator: 5
+    Influencer: 3
+    End User: 2
+    Job Seeker: 0
+    Student: 0
+
+engagement:
+  max_points: 50
+  activities:
+    web_visit:
+      points: 2
+      half_life_days: 14
+      cap: 10
+    content_download:
+      points: 8
+      half_life_days: 30
+      cap: 16
+    webinar_attend:
+      points: 10
+      half_life_days: 45
+      cap: 20
+    event_attend:
+      points: 12
+      half_life_days: 45
+      cap: 12
+    demo_request:
+      points: 20
+      half_life_days: 21
+      cap: 20
+    intent_surge:
+      points: 12
+      half_life_days: 14
+      cap: 12
+
+negative:
+  competitor: -40
+  personal_email: -15
+  unsubscribed: -50
+  bounced: -25
+  student_or_job_seeker: -30
+  competitor_domains:
+    - rivalstack.example
+    - contoso-compete.example
+  job_seeker_tokens:
+    - intern
+    - student
+    - job seeker
+    - looking for role
+
+thresholds:
+  mql: 55
+  sal: 75
+  min_fit_for_mql: 18
+  mqa_account: 88
+  mqa_person_floor: 42
+
+account_rollup:
+  engagement_cap: 50
+  buying_committee_bonus: 5
+  buying_committee_cap: 15
+  engaged_contact_floor: 8
+  min_engaged_contacts_for_mqa: 2
+
+matching:
+  fuzzy_threshold: 0.88
+
+quality:
+  required_fields:
+    - lead_id
+    - email
+    - created_at

@@ -1,0 +1,177 @@
+sla_hours:
+  SAL: 4
+  MQA: 8
+  MQL: 24
+  Raw: null
+
+reroute_on_sla_breach: true
+follow_the_sun: true
+
+named_accounts:
+  - account_id: ACC-001
+    owner: Morgan Ellis
+    reason: Named enterprise account, West
+  - account_id: ACC-002
+    owner: Riley Okonkwo
+    reason: Named enterprise account, East
+  - account_id: ACC-003
+    owner: Morgan Ellis
+    reason: Strategic ABM account
+
+reps:
+  Morgan Ellis:
+    timezone: America/New_York
+    capacity: 12
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "17:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Riley Okonkwo:
+    timezone: America/New_York
+    capacity: 10
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "17:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Jordan Hale:
+    timezone: America/New_York
+    capacity: 6
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "17:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Priya Shah:
+    timezone: America/Los_Angeles
+    capacity: 6
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "17:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Sam Ortiz:
+    timezone: America/Chicago
+    capacity: 8
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "17:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Casey Nguyen:
+    timezone: America/New_York
+    capacity: 8
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "17:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Amira Solberg:
+    timezone: Europe/London
+    capacity: 6
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "18:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Maya Chen:
+    timezone: America/Los_Angeles
+    capacity: 4
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "17:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Luca Brenner:
+    timezone: Europe/Berlin
+    capacity: 6
+    available: false
+    ooo: true
+    work_start: "09:00"
+    work_end: "18:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Kenji Watanabe:
+    timezone: Asia/Tokyo
+    capacity: 4
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "18:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Sofia Alvarez:
+    timezone: America/Sao_Paulo
+    capacity: 4
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "17:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+
+territories:
+  - name: NA Enterprise
+    regions: [NA]
+    segments: [Enterprise]
+    pod: na_enterprise
+  - name: NA Mid-Market
+    regions: [NA]
+    segments: [Mid-Market]
+    pod: na_midmarket
+  - name: NA Region
+    regions: [NA]
+    segments: []
+    pod: na_midmarket
+  - name: EMEA Enterprise
+    regions: [EMEA]
+    segments: [Enterprise]
+    pod: emea
+  - name: EMEA Mid-Market
+    regions: [EMEA]
+    segments: [Mid-Market]
+    pod: emea
+  - name: EMEA Region
+    regions: [EMEA]
+    segments: []
+    pod: emea
+  - name: APAC
+    regions: [APAC]
+    segments: [Enterprise, Mid-Market]
+    pod: apac
+  - name: LATAM
+    regions: [LATAM]
+    segments: [Enterprise, Mid-Market]
+    pod: latam
+
+pods:
+  na_enterprise:
+    owners:
+      - name: Jordan Hale
+        capacity: 6
+      - name: Priya Shah
+        capacity: 6
+  na_midmarket:
+    owners:
+      - name: Sam Ortiz
+        capacity: 8
+      - name: Casey Nguyen
+        capacity: 8
+  emea:
+    owners:
+      - name: Amira Solberg
+        capacity: 6
+      - name: Luca Brenner
+        capacity: 6
+  apac:
+    owners:
+      - name: Kenji Watanabe
+        capacity: 4
+      - name: Maya Chen
+        capacity: 4
+  latam:
+    owners:
+      - name: Sofia Alvarez
+        capacity: 4
+
+fallback_queue: Unassigned / RevOps Review
+review_queue: Data Quality Review
+nurture_queue: Nurture

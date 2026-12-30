@@ -1,0 +1,19 @@
+account_id,account_name,domain,account_fit_score,account_engagement_score,account_intent_score,account_committee_bonus,account_score,account_stage,account_stage_reason,matched_lead_count,engaged_contact_count,named_owner,intent_surge
+ACC-001,Northwind Analytics,northwind-analytics.example,40.0,50.0,10.87,5.0,105.87,MQA,account score 105.87 >= MQA threshold 88.0 with 2 engaged contact(s),4,2,Morgan Ellis,yes
+ACC-002,Helios Freight,helios-freight.example,35.0,50.0,11.42,10.0,106.42,MQA,account score 106.42 >= MQA threshold 88.0 with 3 engaged contact(s),4,3,Riley Okonkwo,yes
+ACC-003,Pinnacle Health Systems,pinnacle-health.example,35.0,50.0,0.0,5.0,90.0,MQA,account score 90.0 >= MQA threshold 88.0 with 2 engaged contact(s),3,2,Morgan Ellis,no
+ACC-004,Cobalt Ledger,cobalt-ledger.example,35.0,50.0,9.37,15.0,109.37,MQA,account score 109.37 >= MQA threshold 88.0 with 4 engaged contact(s),7,4,,yes
+ACC-005,Atlas Manufacturing,atlas-mfg.example,37.0,20.9,0.0,0.0,57.9,Open,account score 57.9 / engaged contacts 1 did not meet MQA threshold 88.0,1,1,,no
+ACC-006,Brightline Retail,brightline-retail.example,30.0,1.68,0.0,0.0,31.68,Open,account score 31.68 / engaged contacts 0 did not meet MQA threshold 88.0,2,0,,no
+ACC-007,Kepler Software,kepler-software.example,35.0,29.82,9.84,0.0,74.66,Open,account score 74.66 / engaged contacts 1 did not meet MQA threshold 88.0,3,1,,yes
+ACC-008,Sable Bank,sable-bank.example,35.0,20.27,0.0,0.0,55.27,Open,account score 55.27 / engaged contacts 1 did not meet MQA threshold 88.0,1,1,,no
+ACC-009,Orchid Clinics,orchid-clinics.example,26.0,5.33,0.0,0.0,31.33,Open,account score 31.33 / engaged contacts 0 did not meet MQA threshold 88.0,1,0,,unknown
+ACC-010,Nimbus Logistics,nimbus-logistics.example,30.0,50.0,9.84,10.0,99.84,MQA,account score 99.84 >= MQA threshold 88.0 with 3 engaged contact(s),3,3,,yes
+ACC-011,Redwood Industrial,redwood-industrial.example,35.0,7.79,0.0,0.0,42.79,Open,account score 42.79 / engaged contacts 0 did not meet MQA threshold 88.0,1,0,,no
+ACC-012,Lumen Education Group,lumen-edu.example,24.0,0.0,0.0,0.0,24.0,Open,account score 24.0 / engaged contacts 0 did not meet MQA threshold 88.0,1,0,,no
+ACC-013,Vesper Payments,vesper-payments.example,28.0,31.77,0.0,0.0,59.77,Open,account score 59.77 / engaged contacts 1 did not meet MQA threshold 88.0,2,1,,no
+ACC-014,Quarry Cloud,quarry-cloud.example,26.0,41.49,0.0,0.0,67.49,Open,account score 67.49 / engaged contacts 1 did not meet MQA threshold 88.0,2,1,,unknown
+ACC-015,Harbor Mutual,harbor-mutual.example,38.0,50.0,10.34,15.0,113.34,MQA,account score 113.34 >= MQA threshold 88.0 with 5 engaged contact(s),5,5,,yes
+ACC-016,Fieldstone Foods,fieldstone-foods.example,33.0,0.0,0.0,0.0,33.0,Open,account score 33.0 / engaged contacts 0 did not meet MQA threshold 88.0,1,0,,no
+ACC-017,Aperture Devices,aperture-devices.example,35.0,12.0,0.0,0.0,47.0,Open,account score 47.0 / engaged contacts 1 did not meet MQA threshold 88.0,1,1,,no
+ACC-018,Summit Care Network,summit-care.example,38.0,37.44,10.87,5.0,91.31,MQA,account score 91.31 >= MQA threshold 88.0 with 2 engaged contact(s),3,2,,yes
