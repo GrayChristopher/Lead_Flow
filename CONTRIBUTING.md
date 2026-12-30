@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is a portfolio demonstration of a B2B lead scoring and routing engine. Changes should keep the operating model inspectable.
+This repository is LeadFlow, a portfolio demonstration of a B2B lead scoring and routing engine. Changes should keep the operating model inspectable.
 
 ## Setup
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Renamed the project to LeadFlow. The Python package remains `lead_engine`.
+
 ## v1.0.0
 
 Initial flagship release.

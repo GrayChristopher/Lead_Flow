@@ -271,7 +271,7 @@ def render_html_report(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lead Scoring and Routing Report</title>
+  <title>LeadFlow Report</title>
   <style>
     :root {{
       --navy: {PALETTE["navy"]};
@@ -350,7 +350,8 @@ def render_html_report(
 </head>
 <body>
   <div class="banner">
-    <h1>Lead Scoring and Routing Report</h1>
+    <h1>LeadFlow</h1>
+    <p>Lead scoring and routing dashboard</p>
     <p>Synthetic sample run. Figures are not real business results.</p>
   </div>
   <main>
@@ -385,7 +386,7 @@ def render_html_report(
     </section>
   </main>
   <footer>
-    Synthetic sample run. Not real business results. Lead Scoring and Routing Engine v1.0.0.
+    Synthetic sample run. Not real business results. LeadFlow v1.0.0.
     Snapshot SLA and inbound-day speed-to-lead are separate clocks.
   </footer>
 </body>
