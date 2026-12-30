@@ -6,6 +6,7 @@ from lead_engine.io_utils import load_yaml
 
 
 def build_mock_payloads(leads: list[dict], accounts: list[dict], mapping_path: str) -> dict:
+    """Build mock CRM payloads. No live API call is made."""
     mapping = load_yaml(mapping_path)
     marketo = mapping.get("marketo", {})
     salesforce = mapping.get("salesforce", {})

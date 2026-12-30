@@ -87,6 +87,7 @@ def run_pipeline(
     routing_path: str | Path,
     output_dir: str | Path,
 ) -> dict:
+    """Run scoring, matching, routing, backtest, simulation, and reporting."""
     scoring_config = validate_scoring_config(load_yaml(scoring_path))
     routing_config = validate_routing_config(load_yaml(routing_path))
     leads = load_csv(leads_path)
@@ -252,6 +253,7 @@ def score_lead_file(
     activities_path: str | Path,
     scoring_config: dict,
 ) -> list[dict]:
+    """Score a lead file without routing."""
     leads = load_csv(leads_path)
     activities = load_csv(activities_path)
     as_of = _as_of(scoring_config)
@@ -273,6 +275,7 @@ def score_lead_file(
 
 
 def build_summary(leads: list[dict], accounts: list[dict], as_of: datetime) -> str:
+    """Build the plain-text pipeline summary."""
     stages = Counter(lead.get("lifecycle_stage", "Raw") for lead in leads)
     owners = Counter(
         lead.get("assigned_owner") or lead.get("assigned_queue") or "unassigned" for lead in leads

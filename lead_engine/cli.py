@@ -22,6 +22,7 @@ def _add_io_flags(parser: argparse.ArgumentParser) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    """Run the command-line interface."""
     parser = argparse.ArgumentParser(
         description="Score, match, route, backtest, and simulate B2B leads."
     )

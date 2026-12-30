@@ -4,6 +4,7 @@ from __future__ import annotations
 
 
 def lead_explanation(lead: dict) -> dict:
+    """Build a per-lead score and routing explanation."""
     engagement_rules = []
     for detail in lead.get("engagement_details") or []:
         points = detail.get("decayed_points", detail.get("points", 0.0))
@@ -50,4 +51,5 @@ def lead_explanation(lead: dict) -> dict:
 
 
 def build_explanations(leads: list[dict]) -> list[dict]:
+    """Build explanations for every routed lead."""
     return [lead_explanation(lead) for lead in leads]

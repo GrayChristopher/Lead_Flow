@@ -55,6 +55,7 @@ PERSONAL_EMAIL_DOMAINS = {
 
 
 def normalize_domain(value: str) -> str:
+    """Normalize a website or email host for matching."""
     text = known(value).lower()
     if not text:
         return ""
@@ -71,6 +72,7 @@ def normalize_domain(value: str) -> str:
 
 
 def email_domain(email: str) -> str:
+    """Extract a normalized domain from an email address."""
     text = known(email).lower()
     if "@" not in text:
         return ""
@@ -78,6 +80,7 @@ def email_domain(email: str) -> str:
 
 
 def is_personal_email(email: str, extra_domains: set[str] | None = None) -> bool:
+    """Return True when the email uses a personal domain."""
     domain = email_domain(email)
     if not domain:
         return False
@@ -88,6 +91,7 @@ def is_personal_email(email: str, extra_domains: set[str] | None = None) -> bool
 
 
 def normalize_company_name(value: str) -> str:
+    """Normalize a company name for fuzzy matching."""
     text = known(value).lower()
     if not text:
         return ""
@@ -98,6 +102,7 @@ def normalize_company_name(value: str) -> str:
 
 
 def company_similarity(left: str, right: str) -> float:
+    """Return a 0 to 1 similarity score between company names."""
     a = normalize_company_name(left)
     b = normalize_company_name(right)
     if not a or not b:
@@ -108,6 +113,7 @@ def company_similarity(left: str, right: str) -> float:
 
 
 def lead_match_domain(lead: dict, personal_domains: set[str] | None = None) -> str:
+    """Choose the domain used to match a lead to an account."""
     website_domain = normalize_domain(lead.get("website", ""))
     if website_domain:
         return website_domain

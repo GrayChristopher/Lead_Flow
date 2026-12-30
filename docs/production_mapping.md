@@ -1,23 +1,23 @@
 # Production Mapping
 
-This prototype is a design model for a production revenue engine. It does not call Marketo, Salesforce, LeanData, Demandbase, or 6sense.
+This prototype is a design model for a production revenue engine. It does not call Marketo, Salesforce, HubSpot, LeanData, Demandbase, or 6sense.
 
 All sample records, scores, conversion rates, and SLA figures in this repository are synthetic.
 
 ## Concept map
 
-| Engine concept | Marketo | Salesforce | LeanData | Demandbase / 6sense |
-| --- | --- | --- | --- | --- |
-| Fit score | Demographic score or person score campaign | `Lead.Fit_Score__c` / `Contact.Fit_Score__c` | Used as a routing filter | Account fit / ICP tier |
-| Engagement score | Behavior score, interesting moments, score decay campaigns | `Lead.Engagement_Score__c` | Recency filters before assignment | Engagement minutes, account engagement |
-| Negative score | Unsubscribe, invalid, competitor, and student campaigns | `Lead.HasOptedOutOfEmail`, bounce flags | Exclusion nodes | Suppression lists |
-| MQL threshold | Smart campaign: score >= threshold and fit floor | Lead Status = MQL | Route only MQL+ | Not the ABM qualifier by itself |
-| Lead-to-account match | Marketo lead-account association or SFDC sync | Lead convert / Account lookup | Matching graph: domain, then fuzzy name | Account identification |
-| MQA rollup | Account-level smart list or ABM program | `Account.Account_Score__c`, `Account.ABM_Stage__c` | Route by matched account | Account score, buying stage, intent surge |
-| Named account | N/A or CRM owner sync | Account owner / named account flag | Explicit owner node | Target account list owner |
-| Territory + round robin | Limited; usually CRM-side | Assignment rules and queues | Round robin, territory, capacity | Usually downstream of CRM |
-| SLA timer | Alerting only | Task / first-touch SLA fields | SLA and hold-until nodes | Speed-to-lead reporting |
-| Audit trail | Activity log and campaign membership | `Lead.Routing_Audit__c` | Routing history | Account journey history |
+| Engine concept | Marketo | Salesforce | HubSpot | LeanData | Demandbase / 6sense |
+| --- | --- | --- | --- | --- | --- |
+| Fit score | Demographic score or person score campaign | `Lead.Fit_Score__c` / `Contact.Fit_Score__c` | Contact score / predictive score | Used as a routing filter | Account fit / ICP tier |
+| Engagement score | Behavior score, interesting moments, score decay campaigns | `Lead.Engagement_Score__c` | Contact engagement properties | Recency filters before assignment | Engagement minutes, account engagement |
+| Negative score | Unsubscribe, invalid, competitor, and student campaigns | `Lead.HasOptedOutOfEmail`, bounce flags | Unsubscribed / bounced contact flags | Exclusion nodes | Suppression lists |
+| MQL threshold | Smart campaign: score >= threshold and fit floor | Lead Status = MQL | Lifecycle stage = MQL | Route only MQL+ | Not the ABM qualifier by itself |
+| Lead-to-account match | Marketo lead-account association or SFDC sync | Lead convert / Account lookup | Company association | Matching graph: domain, then fuzzy name | Account identification |
+| MQA rollup | Account-level smart list or ABM program | `Account.Account_Score__c`, `Account.ABM_Stage__c` | Company score / target account | Route by matched account | Account score, buying stage, intent surge |
+| Named account | N/A or CRM owner sync | Account owner / named account flag | Company owner | Explicit owner node | Target account list owner |
+| Territory + round robin | Limited; usually CRM-side | Assignment rules and queues | Workflows and rotating owners | Round robin, territory, capacity | Usually downstream of CRM |
+| SLA timer | Alerting only | Task / first-touch SLA fields | Task due dates / SLA workflows | SLA and hold-until nodes | Speed-to-lead reporting |
+| Audit trail | Activity log and campaign membership | `Lead.Routing_Audit__c` | Contact timeline | Routing history | Account journey history |
 
 ## Example Marketo programs
 

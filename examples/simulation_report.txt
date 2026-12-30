@@ -1,0 +1,25 @@
+INBOUND DAY SIMULATION
+Synthetic inbound-day simulation. Not real speed-to-lead results.
+Inbound-day speed-to-lead SLA: minutes from arrival to assignment
+This clock is not the snapshot SLA chart. Snapshot SLA measures hours open at as_of.
+Inbound leads: 47
+Sales-ready leads: 31
+Median speed-to-lead: 5 min
+Average speed-to-lead: 76 min
+SLA attainment: 100.0%
+SLA at risk: 3.2%
+SLA breach rate: 0.0%
+SLA rescues: 2
+Follow-the-sun assignments: 3
+Load imbalance (max-min): 6
+
+Load by rep
+  Amira Solberg: 5
+  Casey Nguyen: 3
+  Jordan Hale: 5
+  Maya Chen: 4
+  Morgan Ellis: 4
+  Priya Shah: 7
+  Riley Okonkwo: 4
+  Sam Ortiz: 6
+  Sofia Alvarez: 1

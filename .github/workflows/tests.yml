@@ -17,7 +17,7 @@ jobs:
       - name: Lint
         run: python -m ruff check .
       - name: Run unit tests with coverage
-        run: python -m pytest --cov=lead_engine --cov-report=term-missing --cov-fail-under=80
+        run: python -m pytest --cov=lead_engine --cov-report=term-missing --cov-fail-under=95
       - name: Run pipeline on synthetic sample data
         run: python -m lead_engine run
       - name: Run what-if comparison

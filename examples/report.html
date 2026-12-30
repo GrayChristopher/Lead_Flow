@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead Scoring and Routing Report</title>
+  <style>
+    :root {
+      --navy: #16324f;
+      --blue: #2f6fed;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --line: #d7e0ea;
+      --text: #1b2838;
+      --slate: #5b6b7c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .banner {
+      background: var(--navy);
+      color: white;
+      padding: 28px 36px 20px;
+    }
+    .banner h1 { margin: 0 0 8px; font-size: 28px; font-weight: 650; }
+    .banner p { margin: 0; color: #d5e2f0; }
+    main { padding: 24px 36px 24px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-label { color: var(--slate); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 6px; }
+    .kpi-note { color: var(--slate); font-size: 12px; margin-top: 4px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    h3 { margin: 16px 0 8px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .card { margin-bottom: 16px; }
+    .grid .card { margin-bottom: 0; }
+    .note { color: var(--slate); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--slate); font-weight: 600; }
+    .lead-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+    .sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .sim-grid span { display: block; color: var(--slate); font-size: 12px; }
+    .sim-grid strong { font-size: 20px; }
+    ol { margin: 0; padding-left: 20px; }
+    svg { display: block; width: 100%; height: auto; }
+    footer {
+      padding: 16px 36px 28px;
+      color: var(--slate);
+      font-size: 12px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 1100px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid, .sim-grid, .lead-head { grid-template-columns: 1fr; display: grid; }
+      main, .banner, footer { padding-left: 16px; padding-right: 16px; }
+    }
+    @media print {
+      body { background: white; }
+      .banner { background: white; color: black; border-bottom: 1px solid #ccc; }
+      .banner p, .note, .kpi-label, .kpi-note, footer { color: #333; }
+      .card, .kpi { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <h1>Lead Scoring and Routing Report</h1>
+    <p>Synthetic sample run. Figures are not real business results.</p>
+  </div>
+  <main>
+    <div class="kpis"><div class="kpi"><div class="kpi-label">Leads processed</div><div class="kpi-value">48</div><div class="kpi-note">Synthetic snapshot</div></div><div class="kpi"><div class="kpi-label">MQLs</div><div class="kpi-value">5</div></div><div class="kpi"><div class="kpi-label">MQA accounts</div><div class="kpi-value">7</div></div><div class="kpi"><div class="kpi-label">SALs</div><div class="kpi-value">5</div></div><div class="kpi"><div class="kpi-label">Median speed-to-lead</div><div class="kpi-value">5 min</div><div class="kpi-note">Inbound-day clock</div></div><div class="kpi"><div class="kpi-label">SLA attainment</div><div class="kpi-value">100.0%</div><div class="kpi-note">Inbound-day clock</div></div><div class="kpi"><div class="kpi-label">Top-band lift</div><div class="kpi-value">2.05x</div><div class="kpi-note">Synthetic backtest</div></div></div>
+    <div class="grid">
+      <section class="card"><h2>Stage funnel</h2><svg viewBox="0 0 640 166" width="100%" role="img" aria-label="Stage funnel"><text x="8" y="16" font-size="12" fill="#5b6b7c">Lifecycle stage</text><text x="632" y="16" font-size="12" fill="#5b6b7c" text-anchor="end">Lead count</text><text x="8" y="47" font-size="12" fill="#1b2838">Raw</text><rect x="148" y="34" width="340" height="18" rx="4" fill="#2f6fed"></rect><text x="496" y="47" font-size="12" fill="#1b2838">17</text><text x="8" y="77" font-size="12" fill="#1b2838">MQL</text><rect x="148" y="64" width="100" height="18" rx="4" fill="#2f6fed"></rect><text x="256" y="77" font-size="12" fill="#1b2838">5</text><text x="8" y="107" font-size="12" fill="#1b2838">MQA</text><rect x="148" y="94" width="420" height="18" rx="4" fill="#2f6fed"></rect><text x="576" y="107" font-size="12" fill="#1b2838">21</text><text x="8" y="137" font-size="12" fill="#1b2838">SAL</text><rect x="148" y="124" width="100" height="18" rx="4" fill="#2f6fed"></rect><text x="256" y="137" font-size="12" fill="#1b2838">5</text></svg></section>
+      <section class="card"><h2>Score distribution</h2><svg viewBox="0 0 640 166" width="100%" role="img" aria-label="Score distribution"><text x="8" y="16" font-size="12" fill="#5b6b7c">Score band</text><text x="632" y="16" font-size="12" fill="#5b6b7c" text-anchor="end">Lead count</text><text x="8" y="47" font-size="12" fill="#1b2838">0-39</text><rect x="148" y="34" width="221" height="18" rx="4" fill="#16324f"></rect><text x="377" y="47" font-size="12" fill="#1b2838">10</text><text x="8" y="77" font-size="12" fill="#1b2838">40-54</text><rect x="148" y="64" width="309" height="18" rx="4" fill="#16324f"></rect><text x="465" y="77" font-size="12" fill="#1b2838">14</text><text x="8" y="107" font-size="12" fill="#1b2838">55-74</text><rect x="148" y="94" width="420" height="18" rx="4" fill="#16324f"></rect><text x="576" y="107" font-size="12" fill="#1b2838">19</text><text x="8" y="137" font-size="12" fill="#1b2838">75+</text><rect x="148" y="124" width="110" height="18" rx="4" fill="#16324f"></rect><text x="266" y="137" font-size="12" fill="#1b2838">5</text></svg></section>
+    </div>
+    <div class="grid"><section class="card"><h2>Lift by score band (synthetic)</h2><svg viewBox="0 0 640 166" width="100%" role="img" aria-label="Lift by score band (synthetic)"><text x="8" y="16" font-size="12" fill="#5b6b7c">Score band</text><text x="632" y="16" font-size="12" fill="#5b6b7c" text-anchor="end">Lift vs base rate</text><text x="8" y="47" font-size="12" fill="#1b2838">0-39</text><rect x="148" y="34" width="37" height="18" rx="4" fill="#1f8a70"></rect><text x="193" y="47" font-size="12" fill="#1b2838">0.18</text><text x="8" y="77" font-size="12" fill="#1b2838">40-54</text><rect x="148" y="64" width="237" height="18" rx="4" fill="#1f8a70"></rect><text x="393" y="77" font-size="12" fill="#1b2838">1.16</text><text x="8" y="107" font-size="12" fill="#1b2838">55-74</text><rect x="148" y="94" width="355" height="18" rx="4" fill="#1f8a70"></rect><text x="511" y="107" font-size="12" fill="#1b2838">1.74</text><text x="8" y="137" font-size="12" fill="#1b2838">75+</text><rect x="148" y="124" width="420" height="18" rx="4" fill="#1f8a70"></rect><text x="576" y="137" font-size="12" fill="#1b2838">2.05</text></svg></section><section class="card"><h2>Cumulative gains chart (synthetic)</h2><svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Cumulative gains chart (synthetic)"><line x1="68" y1="252" x2="620" y2="252" stroke="#d7e0ea"></line><line x1="68" y1="28" x2="68" y2="252" stroke="#d7e0ea"></line><text x="344.0" y="290" font-size="12" fill="#5b6b7c" text-anchor="middle">Share of ranked leads</text><text x="18" y="150.0" font-size="12" fill="#5b6b7c" text-anchor="middle" transform="rotate(-90 18 150.0)">Opportunities captured</text><line x1="68.0" y1="252" x2="68.0" y2="256" stroke="#5b6b7c"></line><text x="68.0" y="268" font-size="12" fill="#5b6b7c" text-anchor="middle">0%</text><line x1="64" y1="252.0" x2="68" y2="252.0" stroke="#5b6b7c"></line><text x="60" y="256.0" font-size="12" fill="#5b6b7c" text-anchor="end">0%</text><line x1="206.0" y1="252" x2="206.0" y2="256" stroke="#5b6b7c"></line><text x="206.0" y="268" font-size="12" fill="#5b6b7c" text-anchor="middle">25%</text><line x1="64" y1="196.0" x2="68" y2="196.0" stroke="#5b6b7c"></line><text x="60" y="200.0" font-size="12" fill="#5b6b7c" text-anchor="end">25%</text><line x1="344.0" y1="252" x2="344.0" y2="256" stroke="#5b6b7c"></line><text x="344.0" y="268" font-size="12" fill="#5b6b7c" text-anchor="middle">50%</text><line x1="64" y1="140.0" x2="68" y2="140.0" stroke="#5b6b7c"></line><text x="60" y="144.0" font-size="12" fill="#5b6b7c" text-anchor="end">50%</text><line x1="482.0" y1="252" x2="482.0" y2="256" stroke="#5b6b7c"></line><text x="482.0" y="268" font-size="12" fill="#5b6b7c" text-anchor="middle">75%</text><line x1="64" y1="84.0" x2="68" y2="84.0" stroke="#5b6b7c"></line><text x="60" y="88.0" font-size="12" fill="#5b6b7c" text-anchor="end">75%</text><line x1="620.0" y1="252" x2="620.0" y2="256" stroke="#5b6b7c"></line><text x="620.0" y="268" font-size="12" fill="#5b6b7c" text-anchor="middle">100%</text><line x1="64" y1="28.0" x2="68" y2="28.0" stroke="#5b6b7c"></line><text x="60" y="32.0" font-size="12" fill="#5b6b7c" text-anchor="end">100%</text><polyline fill="none" stroke="#9aa8b5" stroke-dasharray="4 4" points="68,252 620,28"></polyline><polyline fill="none" stroke="#c4841d" stroke-width="3" points="123.2,207.9 178.4,171.6 233.6,137.1 288.8,104.6 344.0,79.7 399.2,56.7 454.4,41.4 509.6,30.0 564.8,28.0 620.0,28.0"></polyline><text x="68" y="18" font-size="12" fill="#5b6b7c">Model gains versus random ranking</text></svg></section></div>
+    <div class="grid">
+      <section class="card"><h2>Rep and queue load</h2><svg viewBox="0 0 640 376" width="100%" role="img" aria-label="Rep and queue load"><text x="8" y="16" font-size="12" fill="#5b6b7c">Owner or queue</text><text x="632" y="16" font-size="12" fill="#5b6b7c" text-anchor="end">Assigned records</text><text x="8" y="47" font-size="12" fill="#1b2838">Morgan Ellis</text><rect x="148" y="34" width="420" height="18" rx="4" fill="#5b4b8a"></rect><text x="576" y="47" font-size="12" fill="#1b2838">7</text><text x="8" y="77" font-size="12" fill="#1b2838">Nurture</text><rect x="148" y="64" width="420" height="18" rx="4" fill="#5b4b8a"></rect><text x="576" y="77" font-size="12" fill="#1b2838">7</text><text x="8" y="107" font-size="12" fill="#1b2838">Sam Ortiz</text><rect x="148" y="94" width="360" height="18" rx="4" fill="#5b4b8a"></rect><text x="516" y="107" font-size="12" fill="#1b2838">6</text><text x="8" y="137" font-size="12" fill="#1b2838">Jordan Hale</text><rect x="148" y="124" width="300" height="18" rx="4" fill="#5b4b8a"></rect><text x="456" y="137" font-size="12" fill="#1b2838">5</text><text x="8" y="167" font-size="12" fill="#1b2838">Amira Solberg</text><rect x="148" y="154" width="300" height="18" rx="4" fill="#5b4b8a"></rect><text x="456" y="167" font-size="12" fill="#1b2838">5</text><text x="8" y="197" font-size="12" fill="#1b2838">Riley Okonkwo</text><rect x="148" y="184" width="240" height="18" rx="4" fill="#5b4b8a"></rect><text x="396" y="197" font-size="12" fill="#1b2838">4</text><text x="8" y="227" font-size="12" fill="#1b2838">Kenji Watanabe</text><rect x="148" y="214" width="240" height="18" rx="4" fill="#5b4b8a"></rect><text x="396" y="227" font-size="12" fill="#1b2838">4</text><text x="8" y="257" font-size="12" fill="#1b2838">Priya Shah</text><rect x="148" y="244" width="240" height="18" rx="4" fill="#5b4b8a"></rect><text x="396" y="257" font-size="12" fill="#1b2838">4</text><text x="8" y="287" font-size="12" fill="#1b2838">Casey Nguyen</text><rect x="148" y="274" width="180" height="18" rx="4" fill="#5b4b8a"></rect><text x="336" y="287" font-size="12" fill="#1b2838">3</text><text x="8" y="317" font-size="12" fill="#1b2838">Data Quality Review</text><rect x="148" y="304" width="120" height="18" rx="4" fill="#5b4b8a"></rect><text x="276" y="317" font-size="12" fill="#1b2838">2</text><text x="8" y="347" font-size="12" fill="#1b2838">Sofia Alvarez</text><rect x="148" y="334" width="60" height="18" rx="4" fill="#5b4b8a"></rect><text x="216" y="347" font-size="12" fill="#1b2838">1</text></svg></section>
+      <section class="card"><h2>Snapshot SLA (hours open at as_of)</h2><svg viewBox="0 0 640 166" width="100%" role="img" aria-label="Snapshot SLA (hours open at as_of)"><text x="8" y="16" font-size="12" fill="#5b6b7c">Snapshot status</text><text x="632" y="16" font-size="12" fill="#5b6b7c" text-anchor="end">Lead count</text><text x="8" y="47" font-size="12" fill="#1b2838">on_track</text><rect x="148" y="34" width="420" height="18" rx="4" fill="#c4841d"></rect><text x="576" y="47" font-size="12" fill="#1b2838">23</text><text x="8" y="77" font-size="12" fill="#1b2838">n/a</text><rect x="148" y="64" width="310" height="18" rx="4" fill="#c4841d"></rect><text x="466" y="77" font-size="12" fill="#1b2838">17</text><text x="8" y="107" font-size="12" fill="#1b2838">breached</text><rect x="148" y="94" width="91" height="18" rx="4" fill="#c4841d"></rect><text x="247" y="107" font-size="12" fill="#1b2838">5</text><text x="8" y="137" font-size="12" fill="#1b2838">at_risk</text><rect x="148" y="124" width="54" height="18" rx="4" fill="#c4841d"></rect><text x="210" y="137" font-size="12" fill="#1b2838">3</text></svg></section>
+    </div>
+    <section class="card">
+      <h2>How to read the two SLA clocks</h2>
+      <p>Snapshot SLA measures how long each lead has been open at the as_of timestamp.
+      Inbound-day SLA measures speed-to-lead: minutes from arrival to assignment during the simulated day.
+      A lead can be snapshot-breached because it arrived earlier and still have been assigned quickly on the inbound clock.</p>
+    </section>
+    
+        <section class="card">
+          <h2>Inbound-day simulation (synthetic)</h2>
+          <p class="note">Inbound-day speed-to-lead SLA: minutes from arrival to assignment. This is not the snapshot SLA chart.</p>
+          <div class="sim-grid">
+            <div><span>Median speed-to-lead</span><strong>5 min</strong></div>
+            <div><span>Average speed-to-lead</span><strong>76 min</strong></div>
+            <div><span>SLA attainment</span><strong>100.0%</strong></div>
+            <div><span>SLA at risk</span><strong>3.2%</strong></div>
+            <div><span>SLA breach rate</span><strong>0.0%</strong></div>
+            <div><span>SLA rescues</span><strong>2</strong></div>
+          </div>
+        </section>
+        
+    <section class="card">
+      <h2>MQA accounts</h2>
+      <table>
+        <thead><tr><th>Account</th><th>Name</th><th>Score</th><th>Engaged contacts</th></tr></thead>
+        <tbody><tr><td>ACC-001</td><td>Northwind Analytics</td><td>105.9</td><td>2</td></tr><tr><td>ACC-002</td><td>Helios Freight</td><td>106.4</td><td>3</td></tr><tr><td>ACC-003</td><td>Pinnacle Health Systems</td><td>90.0</td><td>2</td></tr><tr><td>ACC-004</td><td>Cobalt Ledger</td><td>109.4</td><td>4</td></tr><tr><td>ACC-010</td><td>Nimbus Logistics</td><td>99.8</td><td>3</td></tr><tr><td>ACC-015</td><td>Harbor Mutual</td><td>113.3</td><td>5</td></tr><tr><td>ACC-018</td><td>Summit Care Network</td><td>91.3</td><td>2</td></tr></tbody>
+      </table>
+    </section>
+    <section class="card">
+      <h2>Example lead explanation</h2>
+      <p class="note">JSON explanations are still exported to lead_explanations.json. This table is the readable view.</p>
+      
+    <div class="lead-head">
+      <div><strong>L-007</strong> Helios Freight</div>
+      <div>Score 77.61 | SAL</div>
+      <div>Riley Okonkwo</div>
+    </div>
+    <p class="note">person score 77.61 &gt;= SAL threshold 75.0 and fit 48.0 &gt;= 18.0</p>
+    <h3>Fit breakdown</h3>
+    <table><thead><tr><th>Rule</th><th>Value</th><th>Points</th><th>Reason</th></tr></thead><tbody><tr><td>industry</td><td>Logistics</td><td>8.0</td><td>industry scored from config</td></tr><tr><td>employee_band</td><td>1001-5000</td><td>12.0</td><td>employee_band scored from config</td></tr><tr><td>revenue_band</td><td>1B+</td><td>9.0</td><td>revenue_band scored from config</td></tr><tr><td>region</td><td>NA</td><td>6.0</td><td>region scored from config</td></tr><tr><td>seniority</td><td>Director</td><td>7.0</td><td>seniority scored from config</td></tr><tr><td>persona</td><td>Champion</td><td>6.0</td><td>persona scored from config</td></tr></tbody></table>
+    <h3>Engagement breakdown</h3>
+    <table><thead><tr><th>Activity</th><th>Points</th><th>Reason</th></tr></thead><tbody><tr><td>demo_request</td><td>19.19</td><td>half-life 21.0 days</td></tr><tr><td>event_attend</td><td>9.34</td><td>half-life 45.0 days</td></tr><tr><td>demo_request</td><td>17.33</td><td>half-life 21.0 days</td></tr><tr><td>web_visit</td><td>0.27</td><td>half-life 14.0 days</td></tr></tbody></table>
+    <h3>Routing trace</h3>
+    <ol><li>named-account override for ACC-002: Riley Okonkwo (Named enterprise account, East)</li><li>Riley Okonkwo is eligible (0/10)</li></ol>
+    
+    </section>
+  </main>
+  <footer>
+    Synthetic sample run. Not real business results. Lead Scoring and Routing Engine v1.0.0.
+    Snapshot SLA and inbound-day speed-to-lead are separate clocks.
+  </footer>
+</body>
+</html>

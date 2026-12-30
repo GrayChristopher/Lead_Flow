@@ -23,6 +23,7 @@ def _require_number(value: Any, path: str) -> float:
 
 
 def validate_scoring_config(config: dict) -> dict:
+    """Validate scoring YAML and raise ConfigError with a clear message."""
     if not isinstance(config, dict):
         raise ConfigError("scoring config must be a mapping")
     fit = _require_mapping(config, "fit", "scoring")
@@ -59,6 +60,7 @@ def validate_scoring_config(config: dict) -> dict:
 
 
 def validate_routing_config(config: dict) -> dict:
+    """Validate routing YAML and raise ConfigError with a clear message."""
     if not isinstance(config, dict):
         raise ConfigError("routing config must be a mapping")
     sla = _require_mapping(config, "sla_hours", "routing")

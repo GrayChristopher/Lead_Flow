@@ -10,7 +10,7 @@ test:
 	python -m pytest -q
 
 coverage:
-	python -m pytest --cov=lead_engine --cov-report=term-missing --cov-fail-under=80
+	python -m pytest --cov=lead_engine --cov-report=term-missing --cov-fail-under=95
 
 generate:
 	python -m lead_engine generate

@@ -67,6 +67,7 @@ def _write(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
 
 
 def generate_sample_data(out_dir: str | Path, seed: int = 42) -> list[str]:
+    """Generate the synthetic operational sample with a fixed seed."""
     rng = random.Random(seed)
     out = Path(out_dir)
     accounts = []

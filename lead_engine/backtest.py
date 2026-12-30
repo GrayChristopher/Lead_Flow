@@ -37,6 +37,7 @@ def evaluate_backtest(
     outcomes: list[dict],
     mql_threshold: float,
 ) -> dict:
+    """Evaluate scored leads against synthetic historical outcomes."""
     outcome_by_id = {row.get("lead_id", ""): row for row in outcomes}
     rows = []
     for lead in scored_leads:
@@ -161,6 +162,7 @@ def evaluate_backtest(
 
 
 def render_backtest_text(result: dict) -> str:
+    """Render the synthetic backtest as plain text."""
     lines = [
         "SCORING BACKTEST",
         result["disclaimer"],
@@ -195,6 +197,7 @@ def render_backtest_text(result: dict) -> str:
 
 
 def write_backtest_outputs(result: dict, output_dir: str | Path) -> None:
+    """Write backtest CSV and text outputs."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     write_csv(

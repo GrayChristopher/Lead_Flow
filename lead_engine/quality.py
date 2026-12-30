@@ -21,6 +21,7 @@ FIT_FIELDS = (
 
 
 def required_field_issues(lead: dict, required_fields: list[str]) -> list[str]:
+    """Return missing required-field issues for a lead."""
     issues = []
     for field in required_fields:
         if is_unknown(lead.get(field, "")):
@@ -29,10 +30,12 @@ def required_field_issues(lead: dict, required_fields: list[str]) -> list[str]:
 
 
 def unknown_fit_fields(lead: dict) -> list[str]:
+    """Return fit fields that are unknown on the lead."""
     return [field for field in FIT_FIELDS if is_unknown(lead.get(field, ""))]
 
 
 def duplicate_key(lead: dict) -> str:
+    """Build the duplicate-detection key for a lead."""
     email = known(lead.get("email", "")).lower()
     if email:
         return f"email:{email}"
@@ -71,6 +74,7 @@ def lead_quality_report(
     required_fields: list[str],
     duplicate_of: str | None = None,
 ) -> dict:
+    """Build the data-quality report for one lead."""
     issues = required_field_issues(lead, required_fields)
     unknowns = unknown_fit_fields(lead)
     if is_unknown(lead.get("email", "")):

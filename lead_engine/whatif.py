@@ -33,6 +33,7 @@ def run_whatif(
     candidate_routing: str | Path | None,
     output_dir: str | Path,
 ) -> dict:
+    """Compare a candidate config against the current config."""
     baseline = run_pipeline(
         leads_path, accounts_path, activities_path, scoring_path, routing_path, Path(output_dir) / "baseline"
     )

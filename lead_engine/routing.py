@@ -26,6 +26,7 @@ WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 @dataclass
 class Rep:
+    """A sales owner with capacity, availability, and working hours."""
     name: str
     timezone: str = "UTC"
     capacity: int = 8
@@ -63,6 +64,7 @@ class RoundRobin:
 
 
 def sla_status(stage: str, created_at: str, as_of: datetime, sla_hours: dict) -> dict:
+    """Compute snapshot SLA status from stage, created_at, and as_of."""
     hours = sla_hours.get(stage)
     if hours in (None, "", "null"):
         return {
@@ -101,6 +103,7 @@ def _parse_hhmm(value: str) -> time:
 
 
 def is_within_working_hours(rep: Rep, when: datetime) -> bool:
+    """Return True when the timestamp falls in the rep working window."""
     local = when.astimezone(ZoneInfo(rep.timezone))
     if WEEKDAYS[local.weekday()] not in rep.work_days:
         return False
@@ -111,6 +114,7 @@ def is_within_working_hours(rep: Rep, when: datetime) -> bool:
 
 
 def next_working_moment(rep: Rep, when: datetime) -> datetime:
+    """Return the next working timestamp for a rep."""
     cursor = when
     for _ in range(24 * 14):
         if is_within_working_hours(rep, cursor):
@@ -120,6 +124,7 @@ def next_working_moment(rep: Rep, when: datetime) -> datetime:
 
 
 def load_reps(routing_config: dict) -> dict[str, Rep]:
+    """Load the rep roster from routing config."""
     reps: dict[str, Rep] = {}
     roster = routing_config.get("reps", {})
     if isinstance(roster, list):
@@ -154,6 +159,7 @@ def load_reps(routing_config: dict) -> dict[str, Rep]:
 
 
 def find_territory(lead: dict, account: dict | None, territories: list[dict]) -> tuple[dict | None, str]:
+    """Find the territory using region and segment hierarchy."""
     region = known(lead.get("region", "")) or (known(account.get("region", "")) if account else "")
     segment = known(lead.get("segment", "")) or (known(account.get("segment", "")) if account else "")
     if region and segment:
@@ -229,6 +235,7 @@ def route_leads(
     require_working_hours: bool = False,
     preserve_input_order: bool = False,
 ) -> list[dict]:
+    """Assign owners or queues and return an audit trail for each lead."""
     named = {
         item["account_id"]: item
         for item in routing_config.get("named_accounts", [])

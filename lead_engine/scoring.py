@@ -26,6 +26,7 @@ def lookup_points(table: dict, value: str) -> tuple[float, bool]:
 
 
 def score_fit(lead: dict, fit_config: dict) -> dict:
+    """Score firmographic and persona fit without inferring missing values."""
     dimensions = {}
     unknown_fields = []
     unmapped_fields = []
@@ -94,6 +95,7 @@ def score_engagement(
     engagement_config: dict,
     as_of: datetime,
 ) -> dict:
+    """Score decayed engagement and withhold points for missing timestamps."""
     activity_cfg = engagement_config.get("activities", {})
     raw_by_type: dict[str, float] = {}
     details = []
@@ -160,6 +162,7 @@ def score_engagement(
 
 
 def score_negative(lead: dict, negative_config: dict, personal_domains: set[str] | None = None) -> dict:
+    """Apply negative scoring for competitor, personal, and invalid signals."""
     reasons = []
     total = 0.0
     competitor_domains = {d.lower() for d in negative_config.get("competitor_domains", [])}
@@ -209,6 +212,7 @@ def score_negative(lead: dict, negative_config: dict, personal_domains: set[str]
 
 
 def person_total(fit_score: float, engagement_score: float, negative_score: float) -> float:
+    """Combine fit, engagement, and negative scores."""
     return round(fit_score + engagement_score + negative_score, 2)
 
 
@@ -219,6 +223,7 @@ def assign_lead_stage(
     thresholds: dict,
     dq_status: str,
 ) -> tuple[str, str]:
+    """Map score, fit, account MQA status, and data quality to a lifecycle stage."""
     if dq_status == "review":
         return "Raw", "held at Raw because data-quality review is required"
 
@@ -250,6 +255,7 @@ def score_account(
     scoring_config: dict,
     as_of: datetime,
 ) -> dict:
+    """Roll matched-lead engagement up to an account score and MQA stage."""
     fit = score_fit(account, scoring_config.get("fit", {}))
     rollup = scoring_config.get("account_rollup", {})
     engagement_cap = float(rollup.get("engagement_cap", 50))

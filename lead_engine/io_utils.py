@@ -13,21 +13,25 @@ UNKNOWN_TOKENS = {"", "unknown", "n/a", "none", "null", "-"}
 
 
 def clean(value: Any) -> str:
+    """Normalize whitespace and convert missing values to empty strings."""
     if value is None:
         return ""
     return " ".join(str(value).strip().split())
 
 
 def is_unknown(value: Any) -> bool:
+    """Return True when a value is blank or an unknown token."""
     return clean(value).lower() in UNKNOWN_TOKENS
 
 
 def known(value: Any) -> str:
+    """Return a cleaned value, or empty string when unknown."""
     text = clean(value)
     return "" if is_unknown(text) else text
 
 
 def load_yaml(path: str | Path) -> dict:
+    """Load a YAML mapping from disk."""
     with open(path, encoding="utf-8") as handle:
         data = yaml.safe_load(handle) or {}
     if not isinstance(data, dict):
@@ -36,6 +40,7 @@ def load_yaml(path: str | Path) -> dict:
 
 
 def load_csv(path: str | Path) -> list[dict[str, str]]:
+    """Load a CSV file into a list of cleaned row dictionaries."""
     with open(path, newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         rows = []
@@ -45,6 +50,7 @@ def load_csv(path: str | Path) -> list[dict[str, str]]:
 
 
 def write_csv(path: str | Path, rows: list[dict], fieldnames: list[str]) -> None:
+    """Write rows to CSV using the provided field order."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
@@ -54,6 +60,7 @@ def write_csv(path: str | Path, rows: list[dict], fieldnames: list[str]) -> None
 
 
 def parse_datetime(value: str) -> datetime | None:
+    """Parse an ISO-like timestamp, or return None when unknown."""
     text = known(value)
     if not text:
         return None
@@ -75,6 +82,7 @@ def parse_datetime(value: str) -> datetime | None:
 
 
 def parse_bool(value: Any) -> bool | None:
+    """Parse a boolean-like value, or return None when unknown."""
     text = clean(value).lower()
     if text in UNKNOWN_TOKENS:
         return None
@@ -86,6 +94,7 @@ def parse_bool(value: Any) -> bool | None:
 
 
 def age_days(event_at: datetime | None, as_of: datetime) -> float | None:
+    """Return age in days, or None when the event time is unknown."""
     if event_at is None:
         return None
     delta = as_of - event_at

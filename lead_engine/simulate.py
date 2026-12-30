@@ -45,6 +45,7 @@ def simulate_inbound_day(
     accounts_by_id: dict[str, dict],
     routing_config: dict,
 ) -> dict:
+    """Replay inbound leads and report speed-to-lead, SLA, and load."""
     dated = []
     for lead in leads:
         created = parse_datetime(lead.get("created_at", ""))
@@ -221,6 +222,7 @@ def simulate_inbound_day(
 
 
 def render_simulation_text(result: dict) -> str:
+    """Render the inbound-day simulation as plain text."""
     lines = [
         "INBOUND DAY SIMULATION",
         result["disclaimer"],
