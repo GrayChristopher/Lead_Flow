@@ -29,23 +29,61 @@ def score_fit(lead: dict, fit_config: dict) -> dict:
     dimensions = {}
     unknown_fields = []
     unmapped_fields = []
+    breakdown = []
     total = 0.0
     for field in ("industry", "employee_band", "revenue_band", "region", "seniority", "persona"):
         table = fit_config.get(field, {})
-        points, unknown = lookup_points(table, lead.get(field, ""))
+        raw_value = lead.get(field, "")
+        points, unknown = lookup_points(table, raw_value)
         dimensions[field] = points
         total += points
         if unknown:
             unknown_fields.append(field)
-        elif known(lead.get(field, "")) and points == 0 and known(lead.get(field, "")).lower() not in {
+            breakdown.append(
+                {
+                    "rule": field,
+                    "value": "unknown",
+                    "points": 0.0,
+                    "reason": "unknown value; 0 points, not inferred",
+                }
+            )
+        elif known(raw_value) and points == 0 and known(raw_value).lower() not in {
             str(k).lower() for k in table
         }:
             unmapped_fields.append(field)
+            breakdown.append(
+                {
+                    "rule": field,
+                    "value": known(raw_value),
+                    "points": 0.0,
+                    "reason": "unmapped value; 0 points, not guessed",
+                }
+            )
+        else:
+            breakdown.append(
+                {
+                    "rule": field,
+                    "value": known(raw_value),
+                    "points": points,
+                    "reason": f"{field} scored from config",
+                }
+            )
     max_points = float(fit_config.get("max_points", 50))
+    uncapped = total
     total = min(total, max_points)
+    if uncapped > max_points:
+        breakdown.append(
+            {
+                "rule": "fit_cap",
+                "value": str(max_points),
+                "points": round(total - uncapped, 2),
+                "reason": f"fit capped at {max_points}",
+            }
+        )
     return {
         "fit_score": round(total, 2),
         "fit_dimensions": dimensions,
+        "fit_breakdown": breakdown,
         "fit_unknown_fields": unknown_fields,
         "fit_unmapped_fields": unmapped_fields,
     }

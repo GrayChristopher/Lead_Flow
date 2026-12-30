@@ -6,7 +6,6 @@ from lead_engine.quality import detect_duplicates, lead_quality_report
 from lead_engine.routing import RoundRobin, route_leads, sla_status
 from lead_engine.scoring import assign_lead_stage, score_engagement, score_fit, score_negative
 
-
 AS_OF = datetime(2026, 12, 15, 18, 0, tzinfo=timezone.utc)
 
 FIT = {

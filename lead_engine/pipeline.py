@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
+import json
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+from lead_engine.backtest import evaluate_backtest, render_backtest_text, write_backtest_outputs
+from lead_engine.crm_sync import build_mock_payloads
+from lead_engine.explain import build_explanations
 from lead_engine.io_utils import load_csv, load_yaml, parse_datetime, write_csv
 from lead_engine.matching import match_lead_to_account
 from lead_engine.quality import detect_duplicates, lead_quality_report
+from lead_engine.report import render_html_report, write_html_report
 from lead_engine.routing import route_leads
+from lead_engine.schema import validate_routing_config, validate_scoring_config
 from lead_engine.scoring import (
     assign_lead_stage,
     person_total,
@@ -18,7 +24,7 @@ from lead_engine.scoring import (
     score_fit,
     score_negative,
 )
-
+from lead_engine.simulate import render_simulation_text, simulate_inbound_day
 
 LEAD_OUTPUT_FIELDS = [
     "lead_id",
@@ -46,6 +52,8 @@ LEAD_OUTPUT_FIELDS = [
     "region",
     "segment",
     "created_at",
+    "fit_breakdown",
+    "score_explanation",
 ]
 
 ACCOUNT_OUTPUT_FIELDS = [
@@ -79,8 +87,8 @@ def run_pipeline(
     routing_path: str | Path,
     output_dir: str | Path,
 ) -> dict:
-    scoring_config = load_yaml(scoring_path)
-    routing_config = load_yaml(routing_path)
+    scoring_config = validate_scoring_config(load_yaml(scoring_path))
+    routing_config = validate_routing_config(load_yaml(routing_path))
     leads = load_csv(leads_path)
     accounts = load_csv(accounts_path)
     activities = load_csv(activities_path)
@@ -154,27 +162,114 @@ def run_pipeline(
 
     routed = route_leads(staged, accounts_by_id, routing_config, as_of)
     summary = build_summary(routed, scored_accounts, as_of)
+    explanations = build_explanations(routed)
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     lead_rows = []
+    explanation_by_id = {item["lead_id"]: item for item in explanations}
     for row in routed:
+        explanation = explanation_by_id.get(row.get("lead_id", ""), {})
         lead_rows.append(
             {
                 **row,
                 "dq_issues": "; ".join(row.get("dq_issues") or []),
                 "unknown_fields": "; ".join(dict.fromkeys(row.get("unknown_fields") or [])),
+                "fit_breakdown": json.dumps(row.get("fit_breakdown") or []),
+                "score_explanation": json.dumps(explanation),
             }
         )
     write_csv(output_dir / "scored_routed_leads.csv", lead_rows, LEAD_OUTPUT_FIELDS)
     write_csv(output_dir / "scored_accounts.csv", scored_accounts, ACCOUNT_OUTPUT_FIELDS)
     (output_dir / "summary_report.txt").write_text(summary, encoding="utf-8")
+    (output_dir / "lead_explanations.json").write_text(
+        json.dumps(explanations, indent=2), encoding="utf-8"
+    )
+
+    data_dir = Path(leads_path).resolve().parent
+    backtest = None
+    outcomes_path = data_dir / "historical_outcomes.csv"
+    historical_leads_path = data_dir / "historical_leads.csv"
+    historical_activities_path = data_dir / "historical_activities.csv"
+    if outcomes_path.exists() and historical_leads_path.exists() and historical_activities_path.exists():
+        historical_scored = score_lead_file(
+            historical_leads_path,
+            historical_activities_path,
+            scoring_config,
+        )
+        backtest = evaluate_backtest(
+            historical_scored,
+            load_csv(outcomes_path),
+            float(scoring_config.get("thresholds", {}).get("mql", 55)),
+        )
+        write_backtest_outputs(backtest, output_dir)
+        (output_dir / "backtest.json").write_text(json.dumps(backtest, indent=2), encoding="utf-8")
+        summary = summary + "\n" + render_backtest_text(backtest)
+
+    inbound_path = data_dir / "inbound_day.csv"
+    if inbound_path.exists():
+        inbound_rows = load_csv(inbound_path)
+        inbound_by_id = {row.get("lead_id", ""): row for row in inbound_rows}
+        inbound_leads = []
+        for lead in routed:
+            stamped = dict(lead)
+            inbound = inbound_by_id.get(lead.get("lead_id", ""))
+            if inbound and inbound.get("created_at"):
+                stamped["created_at"] = inbound["created_at"]
+            inbound_leads.append(stamped)
+        simulation = simulate_inbound_day(inbound_leads, accounts_by_id, routing_config)
+    else:
+        simulation = simulate_inbound_day(routed, accounts_by_id, routing_config)
+    (output_dir / "simulation_report.txt").write_text(
+        render_simulation_text(simulation), encoding="utf-8"
+    )
+    (output_dir / "simulation.json").write_text(json.dumps(simulation, indent=2), encoding="utf-8")
+    summary = summary + "\n" + render_simulation_text(simulation)
+
+    mapping_path = Path(scoring_path).resolve().parent / "field_mapping.yaml"
+    if mapping_path.exists():
+        payloads = build_mock_payloads(routed, scored_accounts, str(mapping_path))
+        (output_dir / "mock_crm_payloads.json").write_text(
+            json.dumps(payloads, indent=2), encoding="utf-8"
+        )
+
+    html = render_html_report(routed, scored_accounts, explanations, backtest, simulation, summary)
+    write_html_report(output_dir / "report.html", html)
+    (output_dir / "summary_report.txt").write_text(summary, encoding="utf-8")
     return {
         "leads": routed,
         "accounts": scored_accounts,
+        "explanations": explanations,
+        "backtest": backtest,
+        "simulation": simulation,
         "summary": summary,
         "output_dir": str(output_dir),
     }
+
+
+def score_lead_file(
+    leads_path: str | Path,
+    activities_path: str | Path,
+    scoring_config: dict,
+) -> list[dict]:
+    leads = load_csv(leads_path)
+    activities = load_csv(activities_path)
+    as_of = _as_of(scoring_config)
+    activities_by_lead: dict[str, list[dict]] = {}
+    for activity in activities:
+        activities_by_lead.setdefault(activity.get("lead_id", ""), []).append(activity)
+    scored = []
+    for lead in leads:
+        fit = score_fit(lead, scoring_config.get("fit", {}))
+        engagement = score_engagement(
+            activities_by_lead.get(lead.get("lead_id", ""), []),
+            scoring_config.get("engagement", {}),
+            as_of,
+        )
+        negative = score_negative(lead, scoring_config.get("negative", {}))
+        total = person_total(fit["fit_score"], engagement["engagement_score"], negative["negative_score"])
+        scored.append({**lead, **fit, **engagement, **negative, "person_score": total})
+    return scored
 
 
 def build_summary(leads: list[dict], accounts: list[dict], as_of: datetime) -> str:

@@ -16,7 +16,6 @@ from urllib.parse import urlparse
 
 from lead_engine.io_utils import known
 
-
 LEGAL_SUFFIXES = {
     "inc",
     "incorporated",

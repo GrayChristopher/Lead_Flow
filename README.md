@@ -1,16 +1,18 @@
 # Lead Scoring and Routing Engine
 
-A lightweight, config-driven pipeline for scoring B2B leads, matching them to accounts, qualifying ABM accounts as MQAs, and routing sales-ready records with an explainable audit trail.
+A config-driven revenue engine for scoring B2B leads, matching them to accounts, qualifying ABM accounts as MQAs, and routing sales-ready records with an explainable audit trail.
 
-The prototype prioritizes **traceability and operational trust over black-box automation**. Unknown data is left unknown. Every score and every routing decision can be explained.
+The system is built around one operating rule: **Marketing and Sales should be able to see why a record moved**. Scores are judged against synthetic downstream outcomes. Routing decisions keep a trace. Unknown data stays unknown.
 
-This repository uses **synthetic sample data** generated with a fixed seed. The numbers in the sample output are not real business results.
+[![tests](https://github.com/GrayChristopher/lead-scoring-routing-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/GrayChristopher/lead-scoring-routing-engine/actions/workflows/tests.yml)
+
+This repository uses **synthetic sample data** generated with a fixed seed. Conversion rates, lift, SLA figures, and pipeline counts below are not real business results.
 
 ## Why I Built This
 
-Most MQL debates are not really about the threshold.
+Most MQL arguments are not really about the number 55 or 70.
 
-They are about whether Marketing and Sales can see the same logic:
+They are about trust:
 
 ```text
 Who is this person?
@@ -18,77 +20,68 @@ Do they match the ICP?
 Is the engagement recent or stale?
 Which account do they belong to?
 Why did this record go to this owner?
-Why did this record miss SLA?
+Did we hit speed-to-lead?
+Would this threshold change flood Sales or starve them?
 ```
 
-In production, those questions usually break down in familiar ways:
+In production, those questions usually break in familiar ways:
 
 - scoring models drift across Marketo programs and Salesforce fields
-- speed-to-lead slips because routing is slow or opaque
+- engagement never decays, so last quarter's webinar still looks hot
+- lead-to-account matching is inconsistent, so ABM accounts never roll up
 - named accounts, territories, and round-robin rules collide
-- sales stops trusting MQLs because the handoff cannot be audited
-- missing firmographics get guessed, which quietly pollutes fit scores
+- routing is a black box, so Sales stops trusting MQLs
+- SLA clocks exist on a slide and nowhere in the assignment path
+- missing firmographics get guessed, which quietly pollutes fit
+- threshold changes ship without a what-if on stage counts and owner load
 
-This engine is a compact demonstration of how I would make those decisions explicit: config-driven scoring, account matching, ABM rollups, routing rules, SLA clocks, and data-quality guardrails.
+I built this to show the operating model I use for Marketing Operations, Demand Gen, and GTM systems work: score with evidence, match with discipline, route with an audit trail, and backtest the model against opportunity creation rather than vanity volume.
 
-## Pipeline
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Synthetic leads, accounts, activities] --> B[Data quality guardrails]
+    B --> C[Lead-to-account matching]
+    C --> D[Fit, engagement decay, negative scoring]
+    D --> E[Account rollup and MQA]
+    E --> F[Lifecycle stages]
+    F --> G[Routing: named, account owner, territory, SLA]
+    G --> H[JSON explanations and HTML report]
+    D --> I[Synthetic historical backtest]
+    G --> J[Inbound-day simulation]
+    K[YAML configs] --> B
+    K --> D
+    K --> G
+    L[What-if config] --> M[Stage and routing delta]
+```
 
 ```text
-Synthetic leads + accounts + activities
-        ↓
-Data quality guardrails
-required fields, duplicates, unknown values
-        ↓
-Lead-to-account matching
-domain normalization, fuzzy company-name fallback
-        ↓
-Lead scoring
-fit + decayed engagement + negative scores
-        ↓
-Account rollup
-buying-committee engagement + intent
-        ↓
-Lifecycle stages
-Raw / MQL / MQA / SAL
-        ↓
-Routing
-named account, territory, round-robin, SLA, fallback
-        ↓
-Scored output + summary report
+Synthetic inputs
+      |
+      v
+Quality -> Match -> Score -> Account rollup -> Stage -> Route
+      |                                         |
+      +--> Backtest against synthetic outcomes  +--> SLA, load, audit trail
 ```
 
 ## How Scoring Works
 
-Scoring is defined in `config/scoring.yaml`.
+Scoring lives in `config/scoring.yaml`.
 
 ### Fit
 
-Fit uses firmographics and persona only:
+Fit uses industry, employee band, revenue band, region, seniority, and persona.
 
-- industry
-- employee band
-- revenue band
-- region
-- seniority
-- persona
-
-If a field is blank or unknown, that dimension scores **0**. The engine does not infer industry from a domain, and it does not copy account firmographics onto the lead.
+If a field is blank or unknown, that dimension scores **0**. The engine does not infer industry from a domain and does not copy account firmographics onto the lead.
 
 ### Engagement and decay
 
-Behavioral points come from web visits, content, webinars, events, demo requests, and intent-style activity.
-
-Each activity type has a half-life. A demo request from yesterday outranks a webinar from last quarter. If an activity timestamp is missing, the points are withheld rather than treated as fresh.
+Web visits, content, webinars, events, demo requests, and intent-style activity contribute points. Each activity type has a half-life. Missing timestamps withhold points rather than treating the activity as fresh.
 
 ### Negative scoring
 
-The model subtracts points for signals that should not become sales-ready demand:
-
-- competitor domains
-- personal email domains
-- unsubscribes
-- bounced email
-- student or job-seeker signals
+Competitor domains, personal email, unsubscribes, bounces, and student or job-seeker signals subtract points.
 
 ### Lifecycle stages
 
@@ -101,63 +94,127 @@ The model subtracts points for signals that should not become sales-ready demand
 
 MQL is not awarded on engagement alone. A high-activity record with weak fit stays Raw.
 
-## Account Matching and MQA Rollup
+## Matching, Rollup, and Routing
 
-Lead-to-account matching runs in this order:
+Lead-to-account matching uses normalized domain first, then fuzzy company name. Personal email domains never match by domain. Ambiguous matches stay unmatched.
 
-1. normalized website or email domain
-2. fuzzy company-name fallback when domain is personal, missing, or unmatched
+Account score is account fit, plus capped engagement from matched leads, plus decayed intent, plus a buying-committee bonus. An account becomes MQA when the score and engaged-contact floor are both met.
 
-Personal email domains never match by domain. Ambiguous matches stay unmatched. The engine does not invent an account.
+Routing order:
 
-Account score is:
+1. Data-quality review
+2. Raw to nurture, unless a named account or account owner exists
+3. Named-account override
+4. Account owner when the lead matched an owned account
+5. Territory hierarchy: region and segment, then region only
+6. Round-robin with capacity, availability, and working hours
+7. Fallback queue
+8. SLA re-route when a non-named assignment is already breached
+
+## Worked Example
+
+This walkthrough follows synthetic lead `L-007` from the sample run.
+
+**Input**
+
+- Email domain: `helios-freight.example`
+- Company: Helios Freight
+- Title: Director-level Champion in NA
+- Account: `ACC-002`, named owner Riley Okonkwo
+
+**Match**
 
 ```text
-account fit
-+ capped sum of matched-lead engagement
-+ decayed account intent
-+ buying-committee bonus
+normalized domain helios-freight.example
+match_method = domain
+account_id = ACC-002
 ```
 
-An account becomes **MQA** when the account score clears the MQA threshold and enough contacts are engaged. That is the ABM path: several mid-funnel people at one account can qualify the account even when no single lead is a classic MQL.
+**Score breakdown**
 
-## How Routing Works
+| Rule | Value | Points |
+| --- | --- | ---: |
+| industry | Logistics | 8 |
+| employee_band | 1001-5000 | 12 |
+| revenue_band | 1B+ | 9 |
+| region | NA | 6 |
+| seniority | Director | 7 |
+| persona | Champion | 6 |
+| Fit total | | 48 |
+| Engagement after decay and caps | demo, event, residual web | 29.61 |
+| Negative | none | 0 |
+| Person score | | 77.61 |
 
-Routing is defined in `config/routing.yaml`.
+**Stage**
 
-Decision order:
+```text
+person score 77.61 >= SAL threshold 75.0 and fit 48.0 >= 18.0
+lifecycle_stage = SAL
+```
 
-1. data-quality review queue
-2. Raw records to nurture, unless a named-account override applies
-3. named-account ownership override
-4. territory by region and segment
-5. round-robin within the pod, honoring capacity caps
-6. fallback queue when territory is missing or the pod is at capacity
+**Account rollup**
 
-Every routed row includes:
+Helios Freight rolls up to account score 106.42 with 3 engaged contacts, so the account is MQA. `L-007` is already SAL, so the person stage stays SAL.
 
-- assigned owner or queue
-- rule that fired
-- audit trail explaining why
-- SLA status: on track, at risk, breached, unknown, or n/a
+**Routing trace**
 
-SLA clocks are measured against the snapshot `as_of` timestamp in the scoring config so the sample run is reproducible.
+```text
+named-account override for ACC-002: Riley Okonkwo (Named enterprise account, East)
+Riley Okonkwo is eligible
+SLA: 29.0h open vs 4.0h SLA for SAL -> breached
+```
 
-## How This Maps to Production Systems
+Named-account ownership is preserved on SLA breach. Non-named assignments can re-route. Synthetic lead `L-039` shows that path: personal email, fuzzy match to Cobalt Ledger, MQA floor met, then SLA re-route from Sam Ortiz to Casey Nguyen.
 
-This is a prototype, not a replacement for the production stack.
+Unknown values stay visible. Synthetic lead `L-001` has unknown employee and revenue bands. Those dimensions score 0 and are listed as unknown. They are not filled from the account.
 
-| Engine layer | Typical production home |
+## Backtest
+
+The model is scored against a synthetic historical book of 240 leads with noisy opportunity and closed-won outcomes.
+
+```text
+Leads evaluated: 240
+Opportunity base rate: 0.4875
+
+Conversion by score band
+  0-39:  rate=0.0897  lift=0.184
+  40-54: rate=0.5657  lift=1.16
+  55-74: rate=0.8475  lift=1.738
+  75+:   rate=1.0     lift=2.051
+
+MQL threshold 55.0: precision=0.8571 recall=0.4615 f1=0.6
+Recommended threshold with precision floor 0.75: 45
+```
+
+These figures are synthetic. They exist to show the evaluation method.
+
+Calibration notes:
+
+- Person scores are ranking scores, not probabilities.
+- A score of 70 does not mean a 70 percent chance of opportunity creation.
+- Higher bands should convert better than lower bands. If they do not, retune weights.
+- Threshold choice is a capacity decision. The current MQL cut of 55 favors precision. A lower cut raises recall and Sales load.
+
+## Report Screenshots
+
+The pipeline writes a self-contained HTML report with stage, score, lift, load, and SLA charts.
+
+![HTML report overview with stage funnel, score distribution, lift, and gains](docs/report_overview.png)
+
+![HTML report charts for routing load, SLA, simulation, and MQA accounts](docs/report_charts.png)
+
+## Production Mapping
+
+Full mapping lives in `docs/production_mapping.md`. Example field names live in `config/field_mapping.yaml`. Mock CRM payloads are written to `output/mock_crm_payloads.json`. No live API calls are made.
+
+| Engine layer | Production home |
 | --- | --- |
-| Fit and engagement scoring | Marketo smart campaigns, score fields, interesting moments |
-| Lifecycle stages | Marketo / Salesforce lead status and person-account lifecycle |
-| Lead-to-account matching | Salesforce matching, LeanData matching graphs |
-| Named accounts, territories, round-robin, fallback | LeanData routing, Salesforce assignment rules and queues |
-| Intent and ABM account qualification | Demandbase intent, account scores, MQA programs |
-| SLA timers | LeanData or Salesforce follow-up SLAs, speed-to-lead reporting |
-| Audit trail | Campaign history, routing logs, RevOps QA |
-
-The useful part is the operating model: keep scoring, matching, and routing deterministic, inspectable, and owned by Marketing Operations.
+| Fit, engagement, decay, negative score | Marketo scoring programs and smart campaigns |
+| Lifecycle stages | Marketo / Salesforce lead status |
+| Lead-to-account matching | Salesforce plus LeanData matching |
+| Named accounts, territories, round robin, SLA | LeanData flows and Salesforce queues |
+| Intent and MQA | Demandbase or 6sense on the account |
+| What-if and audit trail | RevOps change management |
 
 ## Quickstart
 
@@ -165,20 +222,34 @@ The useful part is the operating model: keep scoring, matching, and routing dete
 pip install -r requirements.txt
 python -m lead_engine generate
 python -m lead_engine run
-python -m pytest -q
+python -m lead_engine whatif
+python -m pytest --cov=lead_engine --cov-report=term-missing
+python -m ruff check .
 ```
 
-`generate` rewrites the synthetic CSVs with seed `42`. The repo already includes those files, so `run` is enough for a first pass.
+Or:
 
-Outputs are written to `output/`:
+```bash
+make install
+make all
+```
+
+`generate` rewrites the synthetic CSVs with seed `42`. The repo already includes those files.
+
+Outputs land in `output/`:
 
 - `scored_routed_leads.csv`
 - `scored_accounts.csv`
-- `summary_report.txt`
+- `lead_explanations.json`
+- `report.html`
+- `backtest_report.txt`
+- `simulation_report.txt`
+- `whatif_report.txt`
+- `mock_crm_payloads.json`
 
-## Sample Output
+## Sample Run
 
-The following summary is from the synthetic sample run. It is not a real funnel.
+Synthetic operational snapshot:
 
 ```text
 Leads processed: 48
@@ -192,60 +263,33 @@ Stage distribution
   Raw: 16
 
 Routing rules
-  round_robin: 20
-  nurture: 13
+  account_owner: 16
   named_account: 11
-  fallback: 2
+  sla_reroute: 10
+  nurture: 7
+  round_robin: 2
   data_quality_review: 2
-
-SLA status
-  breached: 21
-  n/a: 16
-  on_track: 8
-  at_risk: 3
 ```
 
-A named-account SAL keeps an explainable trail:
+Synthetic inbound-day simulation:
 
 ```text
-L-007  Helios Freight  score 77.61  SAL
-named-account override for ACC-002: Riley Okonkwo (Named enterprise account, East)
+Average speed-to-lead (minutes): 174.38
+SLA breach rate: 0.125
 ```
 
-A personal-email lead can still match on company name, then route by territory:
-
-```text
-L-039  hannah.cole@gmail.com  Cobalt Ledger Inc
-match_method=fuzzy_name  account=ACC-004
-territory NA Mid-Market matched region/segment; pod na_midmarket
-```
-
-## Data Quality Guardrails
-
-The pipeline checks required fields, flags duplicate emails, and keeps unknown values unknown.
-
-Examples in the sample data:
-
-- missing email or created_at goes to Data Quality Review
-- a repeated email is marked as a duplicate of the first record
-- blank industry or employee band stays blank and scores 0 fit points for that dimension
-- incomplete records can still be scored, but the unknown fields remain visible
-
-Missing evidence is not treated as negative evidence. It is treated as unknown.
+What-if example: raising the MQL threshold from 55 to 62 and the SAL threshold from 75 to 78 shifts SAL down by 2 and Raw up by 2 on this synthetic book. That is the point of the command. See the stage movement before changing production.
 
 ## Repository Structure
 
 ```text
 lead-scoring-routing-engine/
   README.md
-  requirements.txt
+  Makefile
+  pyproject.toml
   config/
-    scoring.yaml
-    routing.yaml
   data/
-    sample_leads.csv
-    sample_accounts.csv
-    sample_activities.csv
+  docs/
   lead_engine/
   tests/
   .github/workflows/tests.yml
@@ -254,10 +298,12 @@ lead-scoring-routing-engine/
 ## Design Principles
 
 - **Unknown stays unknown.** The engine does not fabricate firmographics or accounts.
-- **Scores and routes must be explainable.** Sales should be able to see why a record moved.
-- **Config over hard-coding.** Thresholds, territories, and capacities live in YAML.
+- **Scores must be explainable.** Every lead keeps a fit, engagement, and negative breakdown.
+- **Routes must be explainable.** Every assignment keeps the rule and the reason.
+- **Score against revenue, not vanity.** Backtest conversion, lift, precision, and recall.
 - **Account context matters.** ABM qualification is an account decision, not only a person score.
-- **Speed-to-lead is part of the system.** Routing without an SLA clock is incomplete.
+- **Speed-to-lead is part of routing.** Capacity, hours, SLA, and re-route belong in the same system.
+- **Config changes need a what-if.** Stage and owner deltas should be visible before deploy.
 - **Prototype first, platform second.** The same rules can later sit in Marketo, Salesforce, LeanData, and Demandbase.
 
-The goal is not to claim a perfect scoring model. It is to show a reproducible revenue-engine pattern: score with evidence, match with discipline, route with an audit trail, and keep data quality visible.
+The goal is not to claim a perfect scoring model. It is to show a reproducible revenue-engine pattern: qualify with evidence, match without guessing, route with an audit trail, and keep Sales able to inspect the decision.

@@ -7,7 +7,6 @@ import random
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-
 AS_OF = datetime(2026, 12, 15, 18, 0, tzinfo=timezone.utc)
 
 ACCOUNTS = [
@@ -43,6 +42,20 @@ TITLES = [
     ("Procurement Lead", "Manager", "Influencer"),
 ]
 ACTIVITY_TYPES = ["web_visit", "content_download", "webinar_attend", "event_attend", "demo_request"]
+ACCOUNT_OWNERS = {
+    "ACC-001": "Morgan Ellis",
+    "ACC-002": "Riley Okonkwo",
+    "ACC-003": "Morgan Ellis",
+    "ACC-004": "Sam Ortiz",
+    "ACC-005": "Jordan Hale",
+    "ACC-006": "Casey Nguyen",
+    "ACC-007": "Amira Solberg",
+    "ACC-008": "Amira Solberg",
+    "ACC-010": "Kenji Watanabe",
+    "ACC-011": "Kenji Watanabe",
+    "ACC-015": "Priya Shah",
+    "ACC-018": "Jordan Hale",
+}
 
 
 def _write(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
@@ -61,6 +74,7 @@ def generate_sample_data(out_dir: str | Path, seed: int = 42) -> list[str]:
         intent_as_of = ""
         if row[9] == "yes":
             intent_as_of = (AS_OF - timedelta(days=rng.randint(1, 10))).strftime("%Y-%m-%dT%H:%M:%SZ")
+        owner = ACCOUNT_OWNERS.get(row[0], "")
         accounts.append(
             {
                 "account_id": row[0],
@@ -74,6 +88,7 @@ def generate_sample_data(out_dir: str | Path, seed: int = 42) -> list[str]:
                 "abm_tier": row[8],
                 "intent_surge": row[9],
                 "intent_as_of": intent_as_of,
+                "owner": owner,
             }
         )
 
@@ -233,7 +248,7 @@ def generate_sample_data(out_dir: str | Path, seed: int = 42) -> list[str]:
 
     account_fields = [
         "account_id", "account_name", "domain", "industry", "employee_band", "revenue_band",
-        "region", "segment", "abm_tier", "intent_surge", "intent_as_of",
+        "region", "segment", "abm_tier", "intent_surge", "intent_as_of", "owner",
     ]
     lead_fields = [
         "lead_id", "first_name", "last_name", "email", "title", "seniority", "persona",
@@ -249,9 +264,120 @@ def generate_sample_data(out_dir: str | Path, seed: int = 42) -> list[str]:
     _write(paths[0], account_fields, accounts)
     _write(paths[1], lead_fields, leads)
     _write(paths[2], activity_fields, activities)
+    historical_paths = generate_historical_data(out, seed=seed)
+    inbound_path = generate_inbound_day(out, leads, seed=seed)
+    historical_paths.append(inbound_path)
     (out / "SYNTHETIC.txt").write_text(
         "These files are synthetic sample data generated with a fixed seed.\n"
         "They do not represent real people, companies, pipeline, or business results.\n",
         encoding="utf-8",
     )
+    return [str(path) for path in paths] + historical_paths
+
+
+def generate_historical_data(out_dir: str | Path, seed: int = 42) -> list[str]:
+    """Create a synthetic historical book used only for backtesting."""
+    rng = random.Random(seed + 7)
+    out = Path(out_dir)
+    leads = []
+    activities = []
+    outcomes = []
+    industries = ["Software", "Financial Services", "Healthcare", "Manufacturing", "Retail", "Education", ""]
+    employees = ["1-50", "51-200", "201-1000", "1001-5000", "5000+", ""]
+    revenues = ["<10M", "10-50M", "50-250M", "250M-1B", "1B+", ""]
+    regions = ["NA", "EMEA", "APAC", "LATAM"]
+    seniorities = ["C-Level", "VP", "Director", "Manager", "Individual Contributor"]
+    personas = ["Economic Buyer", "Champion", "Technical Evaluator", "Influencer", "End User"]
+    act_n = 1
+    for index in range(1, 241):
+        lead_id = f"H-{index:03d}"
+        industry = rng.choice(industries)
+        employee = rng.choice(employees)
+        seniority = rng.choice(seniorities)
+        persona = rng.choice(personas)
+        activity_count = rng.randint(0, 6)
+        leads.append(
+            {
+                "lead_id": lead_id,
+                "first_name": rng.choice(FIRST),
+                "last_name": rng.choice(LAST),
+                "email": f"hist{index}@examplecorp.example",
+                "title": seniority,
+                "seniority": seniority,
+                "persona": persona,
+                "company_name": f"Historical Co {index}",
+                "website": f"https://hist{index}.example",
+                "industry": industry,
+                "employee_band": employee,
+                "revenue_band": rng.choice(revenues),
+                "region": rng.choice(regions),
+                "segment": rng.choice(["Enterprise", "Mid-Market"]),
+                "created_at": (AS_OF - timedelta(days=rng.randint(20, 120))).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "unsubscribed": "false",
+                "email_status": "valid",
+            }
+        )
+        for _ in range(activity_count):
+            activities.append(
+                {
+                    "activity_id": f"HA-{act_n:04d}",
+                    "lead_id": lead_id,
+                    "activity_type": rng.choice(ACTIVITY_TYPES),
+                    "activity_at": (AS_OF - timedelta(days=rng.randint(1, 90))).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "detail": "historical activity",
+                }
+            )
+            act_n += 1
+        fit_signal = 0.0
+        if industry in {"Software", "Financial Services", "Healthcare"}:
+            fit_signal += 0.25
+        if employee in {"201-1000", "1001-5000", "5000+"}:
+            fit_signal += 0.2
+        if seniority in {"C-Level", "VP", "Director"}:
+            fit_signal += 0.2
+        engagement_signal = min(activity_count / 6.0, 1.0) * 0.35
+        latent = fit_signal + engagement_signal + rng.random() * 0.25
+        opportunity = latent >= 0.62
+        closed_won = opportunity and latent >= 0.82 and rng.random() > 0.2
+        outcomes.append(
+            {
+                "lead_id": lead_id,
+                "opportunity_created": "true" if opportunity else "false",
+                "closed_won": "true" if closed_won else "false",
+                "outcome_note": "synthetic historical outcome with noise",
+            }
+        )
+    lead_fields = [
+        "lead_id", "first_name", "last_name", "email", "title", "seniority", "persona",
+        "company_name", "website", "industry", "employee_band", "revenue_band", "region",
+        "segment", "created_at", "unsubscribed", "email_status",
+    ]
+    activity_fields = ["activity_id", "lead_id", "activity_type", "activity_at", "detail"]
+    outcome_fields = ["lead_id", "opportunity_created", "closed_won", "outcome_note"]
+    paths = [
+        out / "historical_leads.csv",
+        out / "historical_activities.csv",
+        out / "historical_outcomes.csv",
+    ]
+    _write(paths[0], lead_fields, leads)
+    _write(paths[1], activity_fields, activities)
+    _write(paths[2], outcome_fields, outcomes)
     return [str(path) for path in paths]
+
+
+def generate_inbound_day(out_dir: str | Path, leads: list[dict], seed: int = 42) -> str:
+    """Stamp a synthetic inbound day onto copies of the sample leads."""
+    rng = random.Random(seed + 11)
+    rows = []
+    day_start = datetime(2026, 12, 15, 8, 0, tzinfo=timezone.utc)
+    for lead in leads:
+        stamped = dict(lead)
+        if lead.get("created_at"):
+            stamped["created_at"] = (day_start + timedelta(minutes=rng.randint(0, 12 * 60))).strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
+            )
+        rows.append(stamped)
+    path = Path(out_dir) / "inbound_day.csv"
+    fieldnames = list(leads[0].keys()) if leads else ["lead_id"]
+    _write(path, fieldnames, rows)
+    return str(path)

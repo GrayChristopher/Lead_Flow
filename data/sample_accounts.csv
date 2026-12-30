@@ -1,19 +1,19 @@
-account_id,account_name,domain,industry,employee_band,revenue_band,region,segment,abm_tier,intent_surge,intent_as_of
-ACC-001,Northwind Analytics,northwind-analytics.example,Software,1001-5000,250M-1B,NA,Enterprise,Tier 1,yes,2026-12-13T18:00:00Z
-ACC-002,Helios Freight,helios-freight.example,Logistics,1001-5000,1B+,NA,Enterprise,Tier 1,yes,2026-12-14T18:00:00Z
-ACC-003,Pinnacle Health Systems,pinnacle-health.example,Healthcare,5000+,1B+,NA,Enterprise,Tier 1,no,
-ACC-004,Cobalt Ledger,cobalt-ledger.example,Financial Services,201-1000,50-250M,NA,Mid-Market,Tier 2,yes,2026-12-10T18:00:00Z
-ACC-005,Atlas Manufacturing,atlas-mfg.example,Manufacturing,1001-5000,250M-1B,NA,Enterprise,Tier 2,no,
-ACC-006,Brightline Retail,brightline-retail.example,Retail,201-1000,50-250M,NA,Mid-Market,Tier 3,no,
-ACC-007,Kepler Software,kepler-software.example,Software,201-1000,50-250M,EMEA,Mid-Market,Tier 2,yes,2026-12-11T18:00:00Z
-ACC-008,Sable Bank,sable-bank.example,Financial Services,5000+,1B+,EMEA,Enterprise,Tier 1,no,
-ACC-009,Orchid Clinics,orchid-clinics.example,Healthcare,51-200,10-50M,EMEA,Mid-Market,Tier 3,unknown,
-ACC-010,Nimbus Logistics,nimbus-logistics.example,Logistics,201-1000,50-250M,APAC,Mid-Market,Tier 2,yes,2026-12-11T18:00:00Z
-ACC-011,Redwood Industrial,redwood-industrial.example,Manufacturing,1001-5000,250M-1B,APAC,Enterprise,Tier 2,no,
-ACC-012,Lumen Education Group,lumen-edu.example,Education,201-1000,10-50M,NA,Mid-Market,,no,
-ACC-013,Vesper Payments,vesper-payments.example,Financial Services,51-200,10-50M,NA,Mid-Market,Tier 2,no,
-ACC-014,Quarry Cloud,quarry-cloud.example,Software,51-200,10-50M,LATAM,Mid-Market,,unknown,
-ACC-015,Harbor Mutual,harbor-mutual.example,Financial Services,1001-5000,1B+,NA,Enterprise,Tier 1,yes,2026-12-12T18:00:00Z
-ACC-016,Fieldstone Foods,fieldstone-foods.example,Manufacturing,201-1000,50-250M,NA,Mid-Market,Tier 3,no,
-ACC-017,Aperture Devices,aperture-devices.example,Software,201-1000,50-250M,EMEA,Enterprise,Tier 2,no,
-ACC-018,Summit Care Network,summit-care.example,Healthcare,1001-5000,250M-1B,NA,Enterprise,Tier 2,yes,2026-12-13T18:00:00Z
+account_id,account_name,domain,industry,employee_band,revenue_band,region,segment,abm_tier,intent_surge,intent_as_of,owner
+ACC-001,Northwind Analytics,northwind-analytics.example,Software,1001-5000,250M-1B,NA,Enterprise,Tier 1,yes,2026-12-13T18:00:00Z,Morgan Ellis
+ACC-002,Helios Freight,helios-freight.example,Logistics,1001-5000,1B+,NA,Enterprise,Tier 1,yes,2026-12-14T18:00:00Z,Riley Okonkwo
+ACC-003,Pinnacle Health Systems,pinnacle-health.example,Healthcare,5000+,1B+,NA,Enterprise,Tier 1,no,,Morgan Ellis
+ACC-004,Cobalt Ledger,cobalt-ledger.example,Financial Services,201-1000,50-250M,NA,Mid-Market,Tier 2,yes,2026-12-10T18:00:00Z,Sam Ortiz
+ACC-005,Atlas Manufacturing,atlas-mfg.example,Manufacturing,1001-5000,250M-1B,NA,Enterprise,Tier 2,no,,Jordan Hale
+ACC-006,Brightline Retail,brightline-retail.example,Retail,201-1000,50-250M,NA,Mid-Market,Tier 3,no,,Casey Nguyen
+ACC-007,Kepler Software,kepler-software.example,Software,201-1000,50-250M,EMEA,Mid-Market,Tier 2,yes,2026-12-11T18:00:00Z,Amira Solberg
+ACC-008,Sable Bank,sable-bank.example,Financial Services,5000+,1B+,EMEA,Enterprise,Tier 1,no,,Amira Solberg
+ACC-009,Orchid Clinics,orchid-clinics.example,Healthcare,51-200,10-50M,EMEA,Mid-Market,Tier 3,unknown,,
+ACC-010,Nimbus Logistics,nimbus-logistics.example,Logistics,201-1000,50-250M,APAC,Mid-Market,Tier 2,yes,2026-12-11T18:00:00Z,Kenji Watanabe
+ACC-011,Redwood Industrial,redwood-industrial.example,Manufacturing,1001-5000,250M-1B,APAC,Enterprise,Tier 2,no,,Kenji Watanabe
+ACC-012,Lumen Education Group,lumen-edu.example,Education,201-1000,10-50M,NA,Mid-Market,,no,,
+ACC-013,Vesper Payments,vesper-payments.example,Financial Services,51-200,10-50M,NA,Mid-Market,Tier 2,no,,
+ACC-014,Quarry Cloud,quarry-cloud.example,Software,51-200,10-50M,LATAM,Mid-Market,,unknown,,
+ACC-015,Harbor Mutual,harbor-mutual.example,Financial Services,1001-5000,1B+,NA,Enterprise,Tier 1,yes,2026-12-12T18:00:00Z,Priya Shah
+ACC-016,Fieldstone Foods,fieldstone-foods.example,Manufacturing,201-1000,50-250M,NA,Mid-Market,Tier 3,no,,
+ACC-017,Aperture Devices,aperture-devices.example,Software,201-1000,50-250M,EMEA,Enterprise,Tier 2,no,,
+ACC-018,Summit Care Network,summit-care.example,Healthcare,1001-5000,250M-1B,NA,Enterprise,Tier 2,yes,2026-12-13T18:00:00Z,Jordan Hale

@@ -1,0 +1,241 @@
+lead_id,first_name,last_name,email,title,seniority,persona,company_name,website,industry,employee_band,revenue_band,region,segment,created_at,unsubscribed,email_status
+H-001,Nina,Bennett,hist1@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 1,https://hist1.example,Software,201-1000,<10M,NA,Mid-Market,2026-11-06T18:00:00Z,false,valid
+H-002,Ava,Khan,hist2@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 2,https://hist2.example,Retail,201-1000,,EMEA,Enterprise,2026-10-02T18:00:00Z,false,valid
+H-003,Ruby,Patel,hist3@examplecorp.example,Individual Contributor,Individual Contributor,End User,Historical Co 3,https://hist3.example,Education,1001-5000,1B+,APAC,Mid-Market,2026-11-08T18:00:00Z,false,valid
+H-004,Joel,Cho,hist4@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 4,https://hist4.example,Retail,1001-5000,250M-1B,APAC,Enterprise,2026-09-17T18:00:00Z,false,valid
+H-005,Ivy,Silva,hist5@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 5,https://hist5.example,Manufacturing,201-1000,,LATAM,Enterprise,2026-10-23T18:00:00Z,false,valid
+H-006,Owen,Patel,hist6@examplecorp.example,Manager,Manager,Influencer,Historical Co 6,https://hist6.example,Software,,,NA,Enterprise,2026-10-25T18:00:00Z,false,valid
+H-007,Ethan,Bennett,hist7@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 7,https://hist7.example,Healthcare,5000+,,EMEA,Mid-Market,2026-09-01T18:00:00Z,false,valid
+H-008,Nina,Patel,hist8@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 8,https://hist8.example,Education,1001-5000,50-250M,APAC,Mid-Market,2026-08-25T18:00:00Z,false,valid
+H-009,Zoe,Bennett,hist9@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 9,https://hist9.example,Software,201-1000,<10M,LATAM,Mid-Market,2026-11-11T18:00:00Z,false,valid
+H-010,Zoe,Murphy,hist10@examplecorp.example,VP,VP,Champion,Historical Co 10,https://hist10.example,Retail,51-200,10-50M,NA,Enterprise,2026-10-02T18:00:00Z,false,valid
+H-011,Ruby,Silva,hist11@examplecorp.example,VP,VP,Influencer,Historical Co 11,https://hist11.example,Healthcare,201-1000,50-250M,NA,Mid-Market,2026-08-31T18:00:00Z,false,valid
+H-012,Ruby,Khan,hist12@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 12,https://hist12.example,Healthcare,1-50,<10M,EMEA,Mid-Market,2026-09-19T18:00:00Z,false,valid
+H-013,Ethan,Murphy,hist13@examplecorp.example,Director,Director,Influencer,Historical Co 13,https://hist13.example,Financial Services,51-200,,EMEA,Mid-Market,2026-09-15T18:00:00Z,false,valid
+H-014,Ruby,Brooks,hist14@examplecorp.example,VP,VP,Economic Buyer,Historical Co 14,https://hist14.example,Financial Services,1001-5000,1B+,NA,Mid-Market,2026-08-26T18:00:00Z,false,valid
+H-015,Ivy,Silva,hist15@examplecorp.example,VP,VP,End User,Historical Co 15,https://hist15.example,,201-1000,<10M,EMEA,Mid-Market,2026-09-10T18:00:00Z,false,valid
+H-016,Mia,Nguyen,hist16@examplecorp.example,C-Level,C-Level,Economic Buyer,Historical Co 16,https://hist16.example,Manufacturing,1001-5000,,NA,Enterprise,2026-11-04T18:00:00Z,false,valid
+H-017,Nina,Nguyen,hist17@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 17,https://hist17.example,Software,1001-5000,250M-1B,LATAM,Enterprise,2026-09-26T18:00:00Z,false,valid
+H-018,Ava,Bennett,hist18@examplecorp.example,Manager,Manager,End User,Historical Co 18,https://hist18.example,Education,5000+,,NA,Mid-Market,2026-11-01T18:00:00Z,false,valid
+H-019,Ethan,Adler,hist19@examplecorp.example,Director,Director,Champion,Historical Co 19,https://hist19.example,Manufacturing,,1B+,LATAM,Mid-Market,2026-11-03T18:00:00Z,false,valid
+H-020,Liam,Bennett,hist20@examplecorp.example,Director,Director,Champion,Historical Co 20,https://hist20.example,Retail,51-200,1B+,EMEA,Enterprise,2026-09-02T18:00:00Z,false,valid
+H-021,Mia,Murphy,hist21@examplecorp.example,Director,Director,End User,Historical Co 21,https://hist21.example,,1-50,50-250M,EMEA,Mid-Market,2026-08-20T18:00:00Z,false,valid
+H-022,Nina,Brooks,hist22@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 22,https://hist22.example,Education,51-200,1B+,LATAM,Mid-Market,2026-09-11T18:00:00Z,false,valid
+H-023,Nina,Nguyen,hist23@examplecorp.example,Director,Director,Influencer,Historical Co 23,https://hist23.example,,201-1000,250M-1B,LATAM,Enterprise,2026-11-12T18:00:00Z,false,valid
+H-024,Zoe,Murphy,hist24@examplecorp.example,Director,Director,Economic Buyer,Historical Co 24,https://hist24.example,Manufacturing,,250M-1B,LATAM,Enterprise,2026-09-17T18:00:00Z,false,valid
+H-025,Liam,Adler,hist25@examplecorp.example,Manager,Manager,Influencer,Historical Co 25,https://hist25.example,Manufacturing,51-200,250M-1B,APAC,Enterprise,2026-10-29T18:00:00Z,false,valid
+H-026,Ethan,Murphy,hist26@examplecorp.example,Director,Director,End User,Historical Co 26,https://hist26.example,Retail,5000+,250M-1B,EMEA,Enterprise,2026-10-09T18:00:00Z,false,valid
+H-027,Nina,Nguyen,hist27@examplecorp.example,C-Level,C-Level,Economic Buyer,Historical Co 27,https://hist27.example,,1001-5000,,NA,Enterprise,2026-10-31T18:00:00Z,false,valid
+H-028,Zoe,Murphy,hist28@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 28,https://hist28.example,Education,51-200,1B+,NA,Enterprise,2026-08-22T18:00:00Z,false,valid
+H-029,Mia,Khan,hist29@examplecorp.example,Manager,Manager,End User,Historical Co 29,https://hist29.example,,5000+,10-50M,LATAM,Enterprise,2026-11-25T18:00:00Z,false,valid
+H-030,Leo,Murphy,hist30@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 30,https://hist30.example,Financial Services,1-50,50-250M,NA,Enterprise,2026-10-18T18:00:00Z,false,valid
+H-031,Ivy,Bennett,hist31@examplecorp.example,Manager,Manager,End User,Historical Co 31,https://hist31.example,Retail,51-200,<10M,APAC,Enterprise,2026-10-06T18:00:00Z,false,valid
+H-032,Noah,Nguyen,hist32@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 32,https://hist32.example,Education,51-200,<10M,EMEA,Mid-Market,2026-09-08T18:00:00Z,false,valid
+H-033,Liam,Adler,hist33@examplecorp.example,Manager,Manager,Technical Evaluator,Historical Co 33,https://hist33.example,Software,1-50,250M-1B,APAC,Enterprise,2026-10-14T18:00:00Z,false,valid
+H-034,Nina,Bennett,hist34@examplecorp.example,Manager,Manager,Champion,Historical Co 34,https://hist34.example,Manufacturing,,<10M,EMEA,Mid-Market,2026-09-01T18:00:00Z,false,valid
+H-035,Liam,Silva,hist35@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 35,https://hist35.example,Manufacturing,201-1000,250M-1B,NA,Enterprise,2026-11-17T18:00:00Z,false,valid
+H-036,Noah,Rossi,hist36@examplecorp.example,Manager,Manager,Champion,Historical Co 36,https://hist36.example,Manufacturing,,1B+,LATAM,Enterprise,2026-09-01T18:00:00Z,false,valid
+H-037,Nina,Bennett,hist37@examplecorp.example,VP,VP,End User,Historical Co 37,https://hist37.example,Education,201-1000,50-250M,NA,Mid-Market,2026-10-10T18:00:00Z,false,valid
+H-038,Owen,Patel,hist38@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 38,https://hist38.example,Retail,51-200,<10M,NA,Enterprise,2026-11-23T18:00:00Z,false,valid
+H-039,Joel,Adler,hist39@examplecorp.example,Manager,Manager,Champion,Historical Co 39,https://hist39.example,Manufacturing,51-200,50-250M,APAC,Enterprise,2026-11-07T18:00:00Z,false,valid
+H-040,Liam,Cho,hist40@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 40,https://hist40.example,Education,1-50,,APAC,Enterprise,2026-10-20T18:00:00Z,false,valid
+H-041,Leo,Brooks,hist41@examplecorp.example,VP,VP,End User,Historical Co 41,https://hist41.example,Retail,,50-250M,APAC,Enterprise,2026-11-22T18:00:00Z,false,valid
+H-042,Owen,Brooks,hist42@examplecorp.example,Manager,Manager,Technical Evaluator,Historical Co 42,https://hist42.example,Retail,51-200,1B+,EMEA,Enterprise,2026-09-13T18:00:00Z,false,valid
+H-043,Ava,Adler,hist43@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 43,https://hist43.example,Retail,1001-5000,250M-1B,LATAM,Enterprise,2026-09-04T18:00:00Z,false,valid
+H-044,Ethan,Brooks,hist44@examplecorp.example,Manager,Manager,End User,Historical Co 44,https://hist44.example,Education,201-1000,50-250M,EMEA,Enterprise,2026-11-05T18:00:00Z,false,valid
+H-045,Joel,Nguyen,hist45@examplecorp.example,Individual Contributor,Individual Contributor,End User,Historical Co 45,https://hist45.example,,1-50,<10M,APAC,Mid-Market,2026-10-26T18:00:00Z,false,valid
+H-046,Owen,Rossi,hist46@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 46,https://hist46.example,Financial Services,5000+,1B+,EMEA,Enterprise,2026-10-26T18:00:00Z,false,valid
+H-047,Ava,Nguyen,hist47@examplecorp.example,Manager,Manager,Champion,Historical Co 47,https://hist47.example,Software,51-200,10-50M,LATAM,Mid-Market,2026-10-13T18:00:00Z,false,valid
+H-048,Owen,Patel,hist48@examplecorp.example,VP,VP,Technical Evaluator,Historical Co 48,https://hist48.example,,5000+,250M-1B,EMEA,Enterprise,2026-10-27T18:00:00Z,false,valid
+H-049,Ivy,Silva,hist49@examplecorp.example,VP,VP,Influencer,Historical Co 49,https://hist49.example,Healthcare,5000+,250M-1B,APAC,Enterprise,2026-09-20T18:00:00Z,false,valid
+H-050,Zoe,Brooks,hist50@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 50,https://hist50.example,Healthcare,51-200,50-250M,EMEA,Mid-Market,2026-08-28T18:00:00Z,false,valid
+H-051,Owen,Bennett,hist51@examplecorp.example,VP,VP,End User,Historical Co 51,https://hist51.example,Manufacturing,,50-250M,NA,Mid-Market,2026-11-13T18:00:00Z,false,valid
+H-052,Joel,Nguyen,hist52@examplecorp.example,VP,VP,Economic Buyer,Historical Co 52,https://hist52.example,Education,5000+,250M-1B,LATAM,Enterprise,2026-08-24T18:00:00Z,false,valid
+H-053,Owen,Cho,hist53@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 53,https://hist53.example,,51-200,<10M,EMEA,Enterprise,2026-10-01T18:00:00Z,false,valid
+H-054,Owen,Silva,hist54@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 54,https://hist54.example,Manufacturing,1001-5000,250M-1B,APAC,Mid-Market,2026-10-07T18:00:00Z,false,valid
+H-055,Liam,Nguyen,hist55@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 55,https://hist55.example,,51-200,50-250M,NA,Mid-Market,2026-10-31T18:00:00Z,false,valid
+H-056,Ava,Adler,hist56@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 56,https://hist56.example,,5000+,1B+,LATAM,Mid-Market,2026-08-23T18:00:00Z,false,valid
+H-057,Joel,Cho,hist57@examplecorp.example,VP,VP,Influencer,Historical Co 57,https://hist57.example,Retail,51-200,<10M,LATAM,Enterprise,2026-08-17T18:00:00Z,false,valid
+H-058,Ruby,Bennett,hist58@examplecorp.example,Director,Director,Influencer,Historical Co 58,https://hist58.example,Education,201-1000,1B+,APAC,Mid-Market,2026-11-22T18:00:00Z,false,valid
+H-059,Zoe,Nguyen,hist59@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 59,https://hist59.example,Healthcare,,250M-1B,NA,Mid-Market,2026-09-10T18:00:00Z,false,valid
+H-060,Owen,Patel,hist60@examplecorp.example,VP,VP,Economic Buyer,Historical Co 60,https://hist60.example,Healthcare,51-200,250M-1B,NA,Mid-Market,2026-08-21T18:00:00Z,false,valid
+H-061,Ethan,Cho,hist61@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 61,https://hist61.example,Education,1001-5000,10-50M,EMEA,Mid-Market,2026-10-30T18:00:00Z,false,valid
+H-062,Joel,Murphy,hist62@examplecorp.example,Manager,Manager,Technical Evaluator,Historical Co 62,https://hist62.example,Retail,1001-5000,50-250M,APAC,Mid-Market,2026-10-23T18:00:00Z,false,valid
+H-063,Ava,Nguyen,hist63@examplecorp.example,Director,Director,Economic Buyer,Historical Co 63,https://hist63.example,,51-200,,NA,Enterprise,2026-09-18T18:00:00Z,false,valid
+H-064,Owen,Bennett,hist64@examplecorp.example,Director,Director,Champion,Historical Co 64,https://hist64.example,,,,APAC,Enterprise,2026-09-19T18:00:00Z,false,valid
+H-065,Joel,Silva,hist65@examplecorp.example,Manager,Manager,Champion,Historical Co 65,https://hist65.example,Healthcare,51-200,10-50M,APAC,Mid-Market,2026-09-03T18:00:00Z,false,valid
+H-066,Ruby,Cho,hist66@examplecorp.example,VP,VP,Economic Buyer,Historical Co 66,https://hist66.example,Financial Services,1-50,50-250M,NA,Mid-Market,2026-11-10T18:00:00Z,false,valid
+H-067,Mia,Rossi,hist67@examplecorp.example,C-Level,C-Level,End User,Historical Co 67,https://hist67.example,Software,1-50,50-250M,LATAM,Enterprise,2026-10-22T18:00:00Z,false,valid
+H-068,Mia,Khan,hist68@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 68,https://hist68.example,Manufacturing,201-1000,,NA,Enterprise,2026-10-09T18:00:00Z,false,valid
+H-069,Mia,Bennett,hist69@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 69,https://hist69.example,Software,1-50,<10M,LATAM,Enterprise,2026-09-23T18:00:00Z,false,valid
+H-070,Ruby,Cho,hist70@examplecorp.example,VP,VP,End User,Historical Co 70,https://hist70.example,Retail,1001-5000,,APAC,Enterprise,2026-11-11T18:00:00Z,false,valid
+H-071,Ivy,Rossi,hist71@examplecorp.example,C-Level,C-Level,Champion,Historical Co 71,https://hist71.example,Education,201-1000,50-250M,NA,Mid-Market,2026-09-11T18:00:00Z,false,valid
+H-072,Ruby,Nguyen,hist72@examplecorp.example,C-Level,C-Level,End User,Historical Co 72,https://hist72.example,Financial Services,,,NA,Mid-Market,2026-10-13T18:00:00Z,false,valid
+H-073,Liam,Bennett,hist73@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 73,https://hist73.example,Manufacturing,5000+,10-50M,NA,Enterprise,2026-11-12T18:00:00Z,false,valid
+H-074,Owen,Cho,hist74@examplecorp.example,Director,Director,Champion,Historical Co 74,https://hist74.example,Financial Services,5000+,250M-1B,EMEA,Enterprise,2026-10-19T18:00:00Z,false,valid
+H-075,Ava,Nguyen,hist75@examplecorp.example,VP,VP,End User,Historical Co 75,https://hist75.example,Healthcare,201-1000,250M-1B,LATAM,Enterprise,2026-10-16T18:00:00Z,false,valid
+H-076,Ivy,Bennett,hist76@examplecorp.example,VP,VP,Technical Evaluator,Historical Co 76,https://hist76.example,Manufacturing,51-200,250M-1B,NA,Mid-Market,2026-10-07T18:00:00Z,false,valid
+H-077,Joel,Adler,hist77@examplecorp.example,Director,Director,Economic Buyer,Historical Co 77,https://hist77.example,Manufacturing,51-200,10-50M,EMEA,Mid-Market,2026-09-27T18:00:00Z,false,valid
+H-078,Ruby,Cho,hist78@examplecorp.example,Manager,Manager,Champion,Historical Co 78,https://hist78.example,Healthcare,1001-5000,10-50M,NA,Enterprise,2026-10-28T18:00:00Z,false,valid
+H-079,Owen,Cho,hist79@examplecorp.example,VP,VP,Technical Evaluator,Historical Co 79,https://hist79.example,Healthcare,51-200,250M-1B,APAC,Enterprise,2026-09-27T18:00:00Z,false,valid
+H-080,Mia,Patel,hist80@examplecorp.example,VP,VP,Economic Buyer,Historical Co 80,https://hist80.example,Financial Services,5000+,10-50M,NA,Enterprise,2026-09-23T18:00:00Z,false,valid
+H-081,Owen,Silva,hist81@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 81,https://hist81.example,,1001-5000,<10M,EMEA,Mid-Market,2026-10-09T18:00:00Z,false,valid
+H-082,Ruby,Khan,hist82@examplecorp.example,VP,VP,Champion,Historical Co 82,https://hist82.example,Financial Services,5000+,,EMEA,Enterprise,2026-09-15T18:00:00Z,false,valid
+H-083,Joel,Patel,hist83@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 83,https://hist83.example,Manufacturing,1001-5000,<10M,LATAM,Mid-Market,2026-11-09T18:00:00Z,false,valid
+H-084,Owen,Khan,hist84@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 84,https://hist84.example,Manufacturing,5000+,1B+,LATAM,Enterprise,2026-09-10T18:00:00Z,false,valid
+H-085,Leo,Rossi,hist85@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 85,https://hist85.example,Software,51-200,10-50M,NA,Enterprise,2026-09-21T18:00:00Z,false,valid
+H-086,Leo,Rossi,hist86@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 86,https://hist86.example,Education,51-200,50-250M,EMEA,Mid-Market,2026-08-24T18:00:00Z,false,valid
+H-087,Owen,Brooks,hist87@examplecorp.example,Manager,Manager,Technical Evaluator,Historical Co 87,https://hist87.example,Retail,1001-5000,,LATAM,Mid-Market,2026-09-28T18:00:00Z,false,valid
+H-088,Ava,Cho,hist88@examplecorp.example,VP,VP,Technical Evaluator,Historical Co 88,https://hist88.example,Education,201-1000,,APAC,Enterprise,2026-08-21T18:00:00Z,false,valid
+H-089,Ivy,Bennett,hist89@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 89,https://hist89.example,Manufacturing,1-50,,LATAM,Mid-Market,2026-09-27T18:00:00Z,false,valid
+H-090,Noah,Bennett,hist90@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 90,https://hist90.example,Healthcare,201-1000,50-250M,APAC,Mid-Market,2026-11-15T18:00:00Z,false,valid
+H-091,Mia,Khan,hist91@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 91,https://hist91.example,,1001-5000,50-250M,NA,Enterprise,2026-10-09T18:00:00Z,false,valid
+H-092,Nina,Cho,hist92@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 92,https://hist92.example,Financial Services,,250M-1B,LATAM,Enterprise,2026-10-12T18:00:00Z,false,valid
+H-093,Liam,Brooks,hist93@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 93,https://hist93.example,Education,51-200,<10M,LATAM,Mid-Market,2026-11-09T18:00:00Z,false,valid
+H-094,Owen,Adler,hist94@examplecorp.example,C-Level,C-Level,End User,Historical Co 94,https://hist94.example,Manufacturing,51-200,,APAC,Mid-Market,2026-11-18T18:00:00Z,false,valid
+H-095,Nina,Rossi,hist95@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 95,https://hist95.example,Retail,51-200,,NA,Mid-Market,2026-09-02T18:00:00Z,false,valid
+H-096,Zoe,Silva,hist96@examplecorp.example,VP,VP,End User,Historical Co 96,https://hist96.example,,51-200,250M-1B,EMEA,Enterprise,2026-10-25T18:00:00Z,false,valid
+H-097,Ava,Adler,hist97@examplecorp.example,C-Level,C-Level,Champion,Historical Co 97,https://hist97.example,Retail,51-200,<10M,LATAM,Mid-Market,2026-11-14T18:00:00Z,false,valid
+H-098,Zoe,Cho,hist98@examplecorp.example,VP,VP,Champion,Historical Co 98,https://hist98.example,Retail,1-50,50-250M,APAC,Mid-Market,2026-09-05T18:00:00Z,false,valid
+H-099,Joel,Patel,hist99@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 99,https://hist99.example,Manufacturing,,10-50M,APAC,Enterprise,2026-09-13T18:00:00Z,false,valid
+H-100,Mia,Brooks,hist100@examplecorp.example,Director,Director,Economic Buyer,Historical Co 100,https://hist100.example,Retail,201-1000,10-50M,APAC,Mid-Market,2026-08-23T18:00:00Z,false,valid
+H-101,Owen,Bennett,hist101@examplecorp.example,Manager,Manager,Influencer,Historical Co 101,https://hist101.example,Education,,10-50M,NA,Mid-Market,2026-09-17T18:00:00Z,false,valid
+H-102,Owen,Silva,hist102@examplecorp.example,VP,VP,Champion,Historical Co 102,https://hist102.example,Education,5000+,,LATAM,Enterprise,2026-09-28T18:00:00Z,false,valid
+H-103,Ethan,Murphy,hist103@examplecorp.example,Individual Contributor,Individual Contributor,End User,Historical Co 103,https://hist103.example,Education,1-50,10-50M,NA,Mid-Market,2026-09-01T18:00:00Z,false,valid
+H-104,Ethan,Bennett,hist104@examplecorp.example,C-Level,C-Level,Champion,Historical Co 104,https://hist104.example,Financial Services,1001-5000,10-50M,EMEA,Enterprise,2026-09-22T18:00:00Z,false,valid
+H-105,Nina,Murphy,hist105@examplecorp.example,Director,Director,End User,Historical Co 105,https://hist105.example,Education,5000+,1B+,APAC,Enterprise,2026-08-25T18:00:00Z,false,valid
+H-106,Ruby,Khan,hist106@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 106,https://hist106.example,Financial Services,,<10M,EMEA,Enterprise,2026-11-08T18:00:00Z,false,valid
+H-107,Ruby,Patel,hist107@examplecorp.example,C-Level,C-Level,Champion,Historical Co 107,https://hist107.example,Retail,,10-50M,LATAM,Enterprise,2026-10-01T18:00:00Z,false,valid
+H-108,Noah,Bennett,hist108@examplecorp.example,C-Level,C-Level,Champion,Historical Co 108,https://hist108.example,Software,1001-5000,1B+,LATAM,Enterprise,2026-11-24T18:00:00Z,false,valid
+H-109,Ava,Adler,hist109@examplecorp.example,Manager,Manager,Technical Evaluator,Historical Co 109,https://hist109.example,Healthcare,1001-5000,250M-1B,LATAM,Mid-Market,2026-09-12T18:00:00Z,false,valid
+H-110,Liam,Murphy,hist110@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 110,https://hist110.example,Financial Services,1001-5000,10-50M,LATAM,Enterprise,2026-10-02T18:00:00Z,false,valid
+H-111,Noah,Brooks,hist111@examplecorp.example,VP,VP,End User,Historical Co 111,https://hist111.example,Education,1-50,250M-1B,EMEA,Mid-Market,2026-09-08T18:00:00Z,false,valid
+H-112,Joel,Nguyen,hist112@examplecorp.example,Manager,Manager,Technical Evaluator,Historical Co 112,https://hist112.example,,1001-5000,10-50M,NA,Mid-Market,2026-09-23T18:00:00Z,false,valid
+H-113,Ava,Murphy,hist113@examplecorp.example,Manager,Manager,End User,Historical Co 113,https://hist113.example,Retail,201-1000,<10M,NA,Mid-Market,2026-09-18T18:00:00Z,false,valid
+H-114,Ethan,Cho,hist114@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 114,https://hist114.example,Manufacturing,201-1000,,LATAM,Enterprise,2026-09-15T18:00:00Z,false,valid
+H-115,Ethan,Khan,hist115@examplecorp.example,Director,Director,Influencer,Historical Co 115,https://hist115.example,Education,201-1000,250M-1B,NA,Mid-Market,2026-09-23T18:00:00Z,false,valid
+H-116,Ivy,Bennett,hist116@examplecorp.example,Director,Director,End User,Historical Co 116,https://hist116.example,,201-1000,10-50M,NA,Enterprise,2026-08-27T18:00:00Z,false,valid
+H-117,Owen,Nguyen,hist117@examplecorp.example,Director,Director,Champion,Historical Co 117,https://hist117.example,Retail,,10-50M,EMEA,Mid-Market,2026-08-30T18:00:00Z,false,valid
+H-118,Liam,Khan,hist118@examplecorp.example,C-Level,C-Level,Champion,Historical Co 118,https://hist118.example,Education,1001-5000,50-250M,LATAM,Enterprise,2026-09-27T18:00:00Z,false,valid
+H-119,Liam,Silva,hist119@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 119,https://hist119.example,Software,1001-5000,,LATAM,Mid-Market,2026-10-24T18:00:00Z,false,valid
+H-120,Mia,Silva,hist120@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 120,https://hist120.example,Retail,1001-5000,250M-1B,EMEA,Mid-Market,2026-08-21T18:00:00Z,false,valid
+H-121,Liam,Khan,hist121@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 121,https://hist121.example,Software,51-200,,APAC,Mid-Market,2026-11-01T18:00:00Z,false,valid
+H-122,Ethan,Murphy,hist122@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 122,https://hist122.example,Healthcare,,,APAC,Enterprise,2026-10-07T18:00:00Z,false,valid
+H-123,Ruby,Cho,hist123@examplecorp.example,C-Level,C-Level,Economic Buyer,Historical Co 123,https://hist123.example,Retail,,10-50M,LATAM,Mid-Market,2026-09-21T18:00:00Z,false,valid
+H-124,Mia,Cho,hist124@examplecorp.example,VP,VP,Influencer,Historical Co 124,https://hist124.example,Retail,51-200,1B+,LATAM,Mid-Market,2026-08-26T18:00:00Z,false,valid
+H-125,Liam,Cho,hist125@examplecorp.example,VP,VP,Influencer,Historical Co 125,https://hist125.example,Healthcare,201-1000,1B+,LATAM,Mid-Market,2026-10-10T18:00:00Z,false,valid
+H-126,Noah,Nguyen,hist126@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 126,https://hist126.example,Software,5000+,<10M,LATAM,Enterprise,2026-09-06T18:00:00Z,false,valid
+H-127,Nina,Cho,hist127@examplecorp.example,Director,Director,Influencer,Historical Co 127,https://hist127.example,Retail,5000+,250M-1B,EMEA,Enterprise,2026-10-16T18:00:00Z,false,valid
+H-128,Ethan,Murphy,hist128@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 128,https://hist128.example,Software,201-1000,,LATAM,Enterprise,2026-10-14T18:00:00Z,false,valid
+H-129,Joel,Silva,hist129@examplecorp.example,Director,Director,Champion,Historical Co 129,https://hist129.example,Software,5000+,50-250M,NA,Mid-Market,2026-09-14T18:00:00Z,false,valid
+H-130,Joel,Murphy,hist130@examplecorp.example,VP,VP,Technical Evaluator,Historical Co 130,https://hist130.example,Financial Services,1001-5000,<10M,NA,Enterprise,2026-09-08T18:00:00Z,false,valid
+H-131,Ruby,Rossi,hist131@examplecorp.example,VP,VP,Champion,Historical Co 131,https://hist131.example,Retail,,250M-1B,LATAM,Enterprise,2026-11-08T18:00:00Z,false,valid
+H-132,Joel,Silva,hist132@examplecorp.example,Individual Contributor,Individual Contributor,End User,Historical Co 132,https://hist132.example,Software,1001-5000,50-250M,LATAM,Mid-Market,2026-09-07T18:00:00Z,false,valid
+H-133,Ava,Silva,hist133@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 133,https://hist133.example,Financial Services,1001-5000,10-50M,EMEA,Mid-Market,2026-11-20T18:00:00Z,false,valid
+H-134,Ruby,Silva,hist134@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 134,https://hist134.example,,1-50,1B+,EMEA,Enterprise,2026-10-22T18:00:00Z,false,valid
+H-135,Joel,Nguyen,hist135@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 135,https://hist135.example,Manufacturing,,1B+,APAC,Enterprise,2026-11-18T18:00:00Z,false,valid
+H-136,Noah,Adler,hist136@examplecorp.example,Manager,Manager,Influencer,Historical Co 136,https://hist136.example,Healthcare,201-1000,<10M,EMEA,Mid-Market,2026-08-28T18:00:00Z,false,valid
+H-137,Noah,Nguyen,hist137@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 137,https://hist137.example,Education,,10-50M,EMEA,Mid-Market,2026-11-25T18:00:00Z,false,valid
+H-138,Ivy,Murphy,hist138@examplecorp.example,Director,Director,Economic Buyer,Historical Co 138,https://hist138.example,Financial Services,5000+,1B+,NA,Enterprise,2026-10-14T18:00:00Z,false,valid
+H-139,Mia,Cho,hist139@examplecorp.example,VP,VP,Champion,Historical Co 139,https://hist139.example,Education,,250M-1B,APAC,Mid-Market,2026-10-29T18:00:00Z,false,valid
+H-140,Nina,Brooks,hist140@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 140,https://hist140.example,,201-1000,1B+,EMEA,Enterprise,2026-11-15T18:00:00Z,false,valid
+H-141,Mia,Patel,hist141@examplecorp.example,Director,Director,Influencer,Historical Co 141,https://hist141.example,Financial Services,51-200,<10M,NA,Mid-Market,2026-09-15T18:00:00Z,false,valid
+H-142,Ivy,Nguyen,hist142@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 142,https://hist142.example,Financial Services,5000+,50-250M,APAC,Mid-Market,2026-11-10T18:00:00Z,false,valid
+H-143,Nina,Khan,hist143@examplecorp.example,Individual Contributor,Individual Contributor,End User,Historical Co 143,https://hist143.example,Education,201-1000,250M-1B,NA,Mid-Market,2026-10-30T18:00:00Z,false,valid
+H-144,Owen,Murphy,hist144@examplecorp.example,Individual Contributor,Individual Contributor,End User,Historical Co 144,https://hist144.example,Software,,1B+,APAC,Mid-Market,2026-08-19T18:00:00Z,false,valid
+H-145,Liam,Adler,hist145@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 145,https://hist145.example,Education,51-200,,LATAM,Enterprise,2026-09-20T18:00:00Z,false,valid
+H-146,Zoe,Adler,hist146@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 146,https://hist146.example,Healthcare,,50-250M,NA,Mid-Market,2026-11-07T18:00:00Z,false,valid
+H-147,Ava,Cho,hist147@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 147,https://hist147.example,Financial Services,1-50,,EMEA,Mid-Market,2026-10-22T18:00:00Z,false,valid
+H-148,Nina,Nguyen,hist148@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 148,https://hist148.example,,201-1000,<10M,EMEA,Mid-Market,2026-10-16T18:00:00Z,false,valid
+H-149,Noah,Rossi,hist149@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 149,https://hist149.example,Manufacturing,1-50,50-250M,EMEA,Enterprise,2026-09-15T18:00:00Z,false,valid
+H-150,Liam,Murphy,hist150@examplecorp.example,Manager,Manager,Influencer,Historical Co 150,https://hist150.example,,5000+,,EMEA,Enterprise,2026-10-19T18:00:00Z,false,valid
+H-151,Ava,Rossi,hist151@examplecorp.example,Manager,Manager,End User,Historical Co 151,https://hist151.example,,51-200,1B+,NA,Mid-Market,2026-11-03T18:00:00Z,false,valid
+H-152,Leo,Adler,hist152@examplecorp.example,VP,VP,Champion,Historical Co 152,https://hist152.example,Software,201-1000,250M-1B,APAC,Enterprise,2026-08-31T18:00:00Z,false,valid
+H-153,Leo,Nguyen,hist153@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 153,https://hist153.example,Financial Services,1-50,250M-1B,LATAM,Mid-Market,2026-10-21T18:00:00Z,false,valid
+H-154,Joel,Khan,hist154@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 154,https://hist154.example,Education,51-200,1B+,LATAM,Mid-Market,2026-08-28T18:00:00Z,false,valid
+H-155,Noah,Brooks,hist155@examplecorp.example,VP,VP,Champion,Historical Co 155,https://hist155.example,Financial Services,1-50,50-250M,NA,Mid-Market,2026-10-21T18:00:00Z,false,valid
+H-156,Joel,Murphy,hist156@examplecorp.example,Manager,Manager,Champion,Historical Co 156,https://hist156.example,Manufacturing,201-1000,250M-1B,NA,Enterprise,2026-08-29T18:00:00Z,false,valid
+H-157,Ruby,Bennett,hist157@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 157,https://hist157.example,Healthcare,51-200,1B+,EMEA,Enterprise,2026-10-28T18:00:00Z,false,valid
+H-158,Ruby,Patel,hist158@examplecorp.example,C-Level,C-Level,End User,Historical Co 158,https://hist158.example,Retail,201-1000,<10M,APAC,Enterprise,2026-11-08T18:00:00Z,false,valid
+H-159,Joel,Murphy,hist159@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 159,https://hist159.example,Retail,201-1000,1B+,APAC,Mid-Market,2026-11-08T18:00:00Z,false,valid
+H-160,Ruby,Murphy,hist160@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 160,https://hist160.example,Retail,5000+,<10M,EMEA,Mid-Market,2026-10-30T18:00:00Z,false,valid
+H-161,Noah,Bennett,hist161@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 161,https://hist161.example,Healthcare,,<10M,EMEA,Mid-Market,2026-10-28T18:00:00Z,false,valid
+H-162,Liam,Khan,hist162@examplecorp.example,C-Level,C-Level,Champion,Historical Co 162,https://hist162.example,Healthcare,51-200,1B+,LATAM,Enterprise,2026-11-25T18:00:00Z,false,valid
+H-163,Mia,Silva,hist163@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 163,https://hist163.example,Education,1001-5000,10-50M,APAC,Enterprise,2026-11-22T18:00:00Z,false,valid
+H-164,Ivy,Brooks,hist164@examplecorp.example,VP,VP,Influencer,Historical Co 164,https://hist164.example,Retail,201-1000,50-250M,APAC,Mid-Market,2026-08-18T18:00:00Z,false,valid
+H-165,Joel,Rossi,hist165@examplecorp.example,C-Level,C-Level,Champion,Historical Co 165,https://hist165.example,Software,1-50,<10M,NA,Mid-Market,2026-10-14T18:00:00Z,false,valid
+H-166,Ivy,Brooks,hist166@examplecorp.example,Manager,Manager,Influencer,Historical Co 166,https://hist166.example,Retail,5000+,250M-1B,APAC,Mid-Market,2026-10-31T18:00:00Z,false,valid
+H-167,Noah,Bennett,hist167@examplecorp.example,C-Level,C-Level,Champion,Historical Co 167,https://hist167.example,Software,,<10M,EMEA,Enterprise,2026-10-14T18:00:00Z,false,valid
+H-168,Mia,Nguyen,hist168@examplecorp.example,Director,Director,End User,Historical Co 168,https://hist168.example,Retail,201-1000,250M-1B,LATAM,Enterprise,2026-09-22T18:00:00Z,false,valid
+H-169,Owen,Nguyen,hist169@examplecorp.example,VP,VP,Economic Buyer,Historical Co 169,https://hist169.example,Healthcare,1001-5000,250M-1B,LATAM,Enterprise,2026-11-19T18:00:00Z,false,valid
+H-170,Liam,Murphy,hist170@examplecorp.example,VP,VP,Technical Evaluator,Historical Co 170,https://hist170.example,Manufacturing,1001-5000,,EMEA,Mid-Market,2026-10-06T18:00:00Z,false,valid
+H-171,Owen,Silva,hist171@examplecorp.example,Manager,Manager,Influencer,Historical Co 171,https://hist171.example,Education,51-200,50-250M,LATAM,Enterprise,2026-09-10T18:00:00Z,false,valid
+H-172,Nina,Patel,hist172@examplecorp.example,Director,Director,End User,Historical Co 172,https://hist172.example,Retail,1-50,,APAC,Enterprise,2026-10-17T18:00:00Z,false,valid
+H-173,Mia,Bennett,hist173@examplecorp.example,C-Level,C-Level,End User,Historical Co 173,https://hist173.example,Financial Services,5000+,50-250M,LATAM,Mid-Market,2026-09-17T18:00:00Z,false,valid
+H-174,Mia,Khan,hist174@examplecorp.example,Director,Director,Influencer,Historical Co 174,https://hist174.example,Software,5000+,50-250M,NA,Mid-Market,2026-10-07T18:00:00Z,false,valid
+H-175,Liam,Bennett,hist175@examplecorp.example,Director,Director,Influencer,Historical Co 175,https://hist175.example,Software,5000+,10-50M,APAC,Mid-Market,2026-11-06T18:00:00Z,false,valid
+H-176,Ava,Bennett,hist176@examplecorp.example,Manager,Manager,Economic Buyer,Historical Co 176,https://hist176.example,Retail,201-1000,,APAC,Mid-Market,2026-08-30T18:00:00Z,false,valid
+H-177,Ruby,Patel,hist177@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 177,https://hist177.example,Financial Services,201-1000,,NA,Enterprise,2026-10-17T18:00:00Z,false,valid
+H-178,Owen,Murphy,hist178@examplecorp.example,VP,VP,End User,Historical Co 178,https://hist178.example,Manufacturing,1-50,,NA,Enterprise,2026-10-29T18:00:00Z,false,valid
+H-179,Ivy,Silva,hist179@examplecorp.example,Director,Director,Champion,Historical Co 179,https://hist179.example,Retail,1001-5000,1B+,NA,Mid-Market,2026-09-30T18:00:00Z,false,valid
+H-180,Leo,Nguyen,hist180@examplecorp.example,C-Level,C-Level,Economic Buyer,Historical Co 180,https://hist180.example,Financial Services,1-50,,APAC,Enterprise,2026-11-22T18:00:00Z,false,valid
+H-181,Zoe,Bennett,hist181@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 181,https://hist181.example,Healthcare,1001-5000,<10M,EMEA,Enterprise,2026-10-20T18:00:00Z,false,valid
+H-182,Mia,Bennett,hist182@examplecorp.example,C-Level,C-Level,End User,Historical Co 182,https://hist182.example,Manufacturing,5000+,50-250M,NA,Enterprise,2026-09-30T18:00:00Z,false,valid
+H-183,Leo,Silva,hist183@examplecorp.example,Manager,Manager,Influencer,Historical Co 183,https://hist183.example,Software,51-200,250M-1B,NA,Enterprise,2026-09-03T18:00:00Z,false,valid
+H-184,Ethan,Brooks,hist184@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 184,https://hist184.example,Retail,5000+,50-250M,NA,Mid-Market,2026-10-06T18:00:00Z,false,valid
+H-185,Nina,Rossi,hist185@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 185,https://hist185.example,Education,51-200,10-50M,LATAM,Enterprise,2026-09-18T18:00:00Z,false,valid
+H-186,Noah,Murphy,hist186@examplecorp.example,Manager,Manager,End User,Historical Co 186,https://hist186.example,Retail,51-200,<10M,APAC,Enterprise,2026-09-26T18:00:00Z,false,valid
+H-187,Liam,Bennett,hist187@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 187,https://hist187.example,Retail,1-50,10-50M,APAC,Mid-Market,2026-09-16T18:00:00Z,false,valid
+H-188,Leo,Rossi,hist188@examplecorp.example,Director,Director,End User,Historical Co 188,https://hist188.example,Financial Services,1001-5000,10-50M,LATAM,Mid-Market,2026-08-22T18:00:00Z,false,valid
+H-189,Owen,Bennett,hist189@examplecorp.example,C-Level,C-Level,End User,Historical Co 189,https://hist189.example,Software,1-50,<10M,LATAM,Enterprise,2026-11-21T18:00:00Z,false,valid
+H-190,Ruby,Brooks,hist190@examplecorp.example,Manager,Manager,Influencer,Historical Co 190,https://hist190.example,Financial Services,5000+,<10M,NA,Enterprise,2026-10-31T18:00:00Z,false,valid
+H-191,Joel,Patel,hist191@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 191,https://hist191.example,Financial Services,,<10M,EMEA,Mid-Market,2026-11-16T18:00:00Z,false,valid
+H-192,Nina,Murphy,hist192@examplecorp.example,Director,Director,Champion,Historical Co 192,https://hist192.example,Education,201-1000,<10M,NA,Mid-Market,2026-11-04T18:00:00Z,false,valid
+H-193,Ethan,Bennett,hist193@examplecorp.example,Manager,Manager,Influencer,Historical Co 193,https://hist193.example,Education,1-50,50-250M,EMEA,Enterprise,2026-10-06T18:00:00Z,false,valid
+H-194,Noah,Nguyen,hist194@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 194,https://hist194.example,Software,,,NA,Enterprise,2026-10-24T18:00:00Z,false,valid
+H-195,Liam,Patel,hist195@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 195,https://hist195.example,Financial Services,1001-5000,<10M,LATAM,Mid-Market,2026-10-26T18:00:00Z,false,valid
+H-196,Leo,Cho,hist196@examplecorp.example,Director,Director,End User,Historical Co 196,https://hist196.example,Financial Services,51-200,50-250M,APAC,Mid-Market,2026-11-20T18:00:00Z,false,valid
+H-197,Leo,Cho,hist197@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 197,https://hist197.example,Manufacturing,,50-250M,EMEA,Enterprise,2026-10-07T18:00:00Z,false,valid
+H-198,Ruby,Bennett,hist198@examplecorp.example,VP,VP,Economic Buyer,Historical Co 198,https://hist198.example,Manufacturing,201-1000,250M-1B,APAC,Enterprise,2026-11-12T18:00:00Z,false,valid
+H-199,Leo,Silva,hist199@examplecorp.example,VP,VP,End User,Historical Co 199,https://hist199.example,Education,201-1000,<10M,APAC,Enterprise,2026-10-07T18:00:00Z,false,valid
+H-200,Ivy,Silva,hist200@examplecorp.example,C-Level,C-Level,Champion,Historical Co 200,https://hist200.example,Healthcare,51-200,50-250M,APAC,Enterprise,2026-10-15T18:00:00Z,false,valid
+H-201,Nina,Cho,hist201@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 201,https://hist201.example,Retail,51-200,1B+,EMEA,Mid-Market,2026-10-15T18:00:00Z,false,valid
+H-202,Ethan,Murphy,hist202@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 202,https://hist202.example,Retail,5000+,50-250M,APAC,Enterprise,2026-11-18T18:00:00Z,false,valid
+H-203,Nina,Nguyen,hist203@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 203,https://hist203.example,Retail,51-200,<10M,LATAM,Enterprise,2026-10-09T18:00:00Z,false,valid
+H-204,Liam,Khan,hist204@examplecorp.example,Manager,Manager,Influencer,Historical Co 204,https://hist204.example,Financial Services,,50-250M,NA,Mid-Market,2026-09-17T18:00:00Z,false,valid
+H-205,Joel,Khan,hist205@examplecorp.example,VP,VP,Influencer,Historical Co 205,https://hist205.example,,201-1000,1B+,APAC,Mid-Market,2026-09-01T18:00:00Z,false,valid
+H-206,Ethan,Murphy,hist206@examplecorp.example,Manager,Manager,Champion,Historical Co 206,https://hist206.example,Financial Services,1001-5000,1B+,LATAM,Enterprise,2026-10-10T18:00:00Z,false,valid
+H-207,Liam,Brooks,hist207@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 207,https://hist207.example,Financial Services,5000+,1B+,LATAM,Mid-Market,2026-10-06T18:00:00Z,false,valid
+H-208,Nina,Cho,hist208@examplecorp.example,Director,Director,Technical Evaluator,Historical Co 208,https://hist208.example,Healthcare,1001-5000,1B+,EMEA,Mid-Market,2026-08-21T18:00:00Z,false,valid
+H-209,Noah,Murphy,hist209@examplecorp.example,VP,VP,Economic Buyer,Historical Co 209,https://hist209.example,Education,51-200,250M-1B,LATAM,Mid-Market,2026-08-23T18:00:00Z,false,valid
+H-210,Mia,Khan,hist210@examplecorp.example,Director,Director,Economic Buyer,Historical Co 210,https://hist210.example,,51-200,250M-1B,LATAM,Mid-Market,2026-10-15T18:00:00Z,false,valid
+H-211,Ivy,Nguyen,hist211@examplecorp.example,Director,Director,End User,Historical Co 211,https://hist211.example,Financial Services,1001-5000,,LATAM,Mid-Market,2026-10-05T18:00:00Z,false,valid
+H-212,Leo,Bennett,hist212@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 212,https://hist212.example,Software,51-200,,NA,Enterprise,2026-11-11T18:00:00Z,false,valid
+H-213,Mia,Khan,hist213@examplecorp.example,Individual Contributor,Individual Contributor,End User,Historical Co 213,https://hist213.example,Education,1001-5000,50-250M,NA,Mid-Market,2026-09-11T18:00:00Z,false,valid
+H-214,Noah,Bennett,hist214@examplecorp.example,C-Level,C-Level,Champion,Historical Co 214,https://hist214.example,Healthcare,51-200,1B+,EMEA,Enterprise,2026-09-01T18:00:00Z,false,valid
+H-215,Ivy,Bennett,hist215@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 215,https://hist215.example,Manufacturing,201-1000,50-250M,LATAM,Enterprise,2026-09-01T18:00:00Z,false,valid
+H-216,Ava,Khan,hist216@examplecorp.example,Individual Contributor,Individual Contributor,Champion,Historical Co 216,https://hist216.example,Education,5000+,50-250M,LATAM,Enterprise,2026-11-15T18:00:00Z,false,valid
+H-217,Leo,Cho,hist217@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 217,https://hist217.example,Healthcare,,,EMEA,Enterprise,2026-09-04T18:00:00Z,false,valid
+H-218,Zoe,Brooks,hist218@examplecorp.example,Manager,Manager,Influencer,Historical Co 218,https://hist218.example,Manufacturing,201-1000,10-50M,LATAM,Mid-Market,2026-08-18T18:00:00Z,false,valid
+H-219,Ava,Adler,hist219@examplecorp.example,C-Level,C-Level,Champion,Historical Co 219,https://hist219.example,,5000+,<10M,NA,Mid-Market,2026-09-01T18:00:00Z,false,valid
+H-220,Ruby,Cho,hist220@examplecorp.example,C-Level,C-Level,Champion,Historical Co 220,https://hist220.example,Education,5000+,50-250M,NA,Mid-Market,2026-11-10T18:00:00Z,false,valid
+H-221,Nina,Patel,hist221@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 221,https://hist221.example,Financial Services,,,EMEA,Enterprise,2026-09-07T18:00:00Z,false,valid
+H-222,Mia,Murphy,hist222@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 222,https://hist222.example,Financial Services,1001-5000,250M-1B,NA,Enterprise,2026-10-08T18:00:00Z,false,valid
+H-223,Ava,Silva,hist223@examplecorp.example,VP,VP,Influencer,Historical Co 223,https://hist223.example,Education,1-50,<10M,APAC,Mid-Market,2026-11-06T18:00:00Z,false,valid
+H-224,Owen,Silva,hist224@examplecorp.example,C-Level,C-Level,Influencer,Historical Co 224,https://hist224.example,Retail,1-50,1B+,LATAM,Mid-Market,2026-09-20T18:00:00Z,false,valid
+H-225,Liam,Bennett,hist225@examplecorp.example,Individual Contributor,Individual Contributor,Influencer,Historical Co 225,https://hist225.example,Healthcare,51-200,250M-1B,LATAM,Mid-Market,2026-09-26T18:00:00Z,false,valid
+H-226,Ethan,Khan,hist226@examplecorp.example,VP,VP,Influencer,Historical Co 226,https://hist226.example,Retail,5000+,50-250M,APAC,Enterprise,2026-08-30T18:00:00Z,false,valid
+H-227,Liam,Bennett,hist227@examplecorp.example,VP,VP,Influencer,Historical Co 227,https://hist227.example,Retail,1-50,<10M,APAC,Enterprise,2026-10-08T18:00:00Z,false,valid
+H-228,Noah,Nguyen,hist228@examplecorp.example,VP,VP,End User,Historical Co 228,https://hist228.example,Software,51-200,50-250M,APAC,Mid-Market,2026-10-15T18:00:00Z,false,valid
+H-229,Liam,Bennett,hist229@examplecorp.example,Director,Director,End User,Historical Co 229,https://hist229.example,Software,201-1000,,APAC,Enterprise,2026-08-26T18:00:00Z,false,valid
+H-230,Liam,Nguyen,hist230@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 230,https://hist230.example,Manufacturing,201-1000,<10M,LATAM,Mid-Market,2026-11-11T18:00:00Z,false,valid
+H-231,Joel,Rossi,hist231@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 231,https://hist231.example,Healthcare,51-200,10-50M,NA,Enterprise,2026-09-29T18:00:00Z,false,valid
+H-232,Leo,Khan,hist232@examplecorp.example,Director,Director,End User,Historical Co 232,https://hist232.example,Manufacturing,201-1000,50-250M,APAC,Mid-Market,2026-11-04T18:00:00Z,false,valid
+H-233,Joel,Murphy,hist233@examplecorp.example,Individual Contributor,Individual Contributor,Technical Evaluator,Historical Co 233,https://hist233.example,Retail,1001-5000,1B+,NA,Mid-Market,2026-11-04T18:00:00Z,false,valid
+H-234,Ava,Bennett,hist234@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 234,https://hist234.example,Software,201-1000,,LATAM,Enterprise,2026-10-13T18:00:00Z,false,valid
+H-235,Ruby,Patel,hist235@examplecorp.example,VP,VP,Economic Buyer,Historical Co 235,https://hist235.example,,1-50,10-50M,APAC,Mid-Market,2026-09-28T18:00:00Z,false,valid
+H-236,Liam,Silva,hist236@examplecorp.example,Manager,Manager,Technical Evaluator,Historical Co 236,https://hist236.example,Retail,5000+,10-50M,EMEA,Enterprise,2026-10-05T18:00:00Z,false,valid
+H-237,Joel,Cho,hist237@examplecorp.example,C-Level,C-Level,Technical Evaluator,Historical Co 237,https://hist237.example,Manufacturing,1001-5000,,APAC,Enterprise,2026-10-27T18:00:00Z,false,valid
+H-238,Leo,Patel,hist238@examplecorp.example,Director,Director,End User,Historical Co 238,https://hist238.example,,1-50,<10M,EMEA,Mid-Market,2026-08-25T18:00:00Z,false,valid
+H-239,Zoe,Bennett,hist239@examplecorp.example,Individual Contributor,Individual Contributor,Economic Buyer,Historical Co 239,https://hist239.example,Financial Services,,250M-1B,APAC,Mid-Market,2026-08-25T18:00:00Z,false,valid
+H-240,Liam,Cho,hist240@examplecorp.example,VP,VP,Champion,Historical Co 240,https://hist240.example,Financial Services,1001-5000,250M-1B,NA,Enterprise,2026-10-15T18:00:00Z,false,valid

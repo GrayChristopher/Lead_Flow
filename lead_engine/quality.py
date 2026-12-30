@@ -9,7 +9,6 @@ from __future__ import annotations
 from lead_engine.io_utils import is_unknown, known
 from lead_engine.matching import email_domain, normalize_company_name
 
-
 FIT_FIELDS = (
     "industry",
     "employee_band",

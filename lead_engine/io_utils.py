@@ -9,7 +9,6 @@ from typing import Any
 
 import yaml
 
-
 UNKNOWN_TOKENS = {"", "unknown", "n/a", "none", "null", "-"}
 
 
