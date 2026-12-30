@@ -165,23 +165,26 @@ def render_backtest_text(result: dict) -> str:
         "SCORING BACKTEST",
         result["disclaimer"],
         f"Leads evaluated: {result['leads_evaluated']}",
-        f"Opportunity base rate: {result['opportunity_base_rate']}",
+        f"Opportunity base rate: {round(float(result['opportunity_base_rate']) * 100, 1)}%",
         "",
         "Conversion by score band",
     ]
     for band in result["bands"]:
         lines.append(
             f"  {band['band']}: n={band['leads']} opp={band['opportunities']} "
-            f"won={band['closed_won']} rate={band['conversion_rate']} lift={band['lift']}"
+            f"won={band['closed_won']} rate={round(float(band['conversion_rate']) * 100, 1)}% "
+            f"lift={round(float(band['lift']), 2)}"
         )
     metrics = result["mql_metrics"]
     rec = result["recommended_threshold"]
     lines += [
         "",
         f"MQL threshold {result['mql_threshold']}: "
-        f"precision={metrics['precision']} recall={metrics['recall']} f1={metrics['f1']}",
+        f"precision={round(float(metrics['precision']) * 100, 1)}% "
+        f"recall={round(float(metrics['recall']) * 100, 1)}% f1={metrics['f1']}",
         f"Recommended threshold by F1: {rec['threshold']} "
-        f"(precision={rec['precision']} recall={rec['recall']} f1={rec['f1']})",
+        f"(precision={round(float(rec['precision']) * 100, 1)}% "
+        f"recall={round(float(rec['recall']) * 100, 1)}% f1={rec['f1']})",
         "",
         "Calibration notes",
     ]

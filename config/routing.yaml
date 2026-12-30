@@ -5,6 +5,7 @@ sla_hours:
   Raw: null
 
 reroute_on_sla_breach: true
+follow_the_sun: true
 
 named_accounts:
   - account_id: ACC-001
@@ -72,7 +73,15 @@ reps:
     available: true
     ooo: false
     work_start: "09:00"
-    work_end: "17:30"
+    work_end: "18:00"
+    work_days: [Mon, Tue, Wed, Thu, Fri]
+  Maya Chen:
+    timezone: America/Los_Angeles
+    capacity: 4
+    available: true
+    ooo: false
+    work_start: "09:00"
+    work_end: "17:00"
     work_days: [Mon, Tue, Wed, Thu, Fri]
   Luca Brenner:
     timezone: Europe/Berlin
@@ -80,7 +89,7 @@ reps:
     available: false
     ooo: true
     work_start: "09:00"
-    work_end: "17:30"
+    work_end: "18:00"
     work_days: [Mon, Tue, Wed, Thu, Fri]
   Kenji Watanabe:
     timezone: Asia/Tokyo
@@ -155,6 +164,8 @@ pods:
   apac:
     owners:
       - name: Kenji Watanabe
+        capacity: 4
+      - name: Maya Chen
         capacity: 4
   latam:
     owners:

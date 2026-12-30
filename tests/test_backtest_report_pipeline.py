@@ -90,12 +90,24 @@ def test_html_report_is_self_contained():
         [{"account_stage": "MQA", "account_id": "ACC-1", "account_name": "Cobalt", "account_score": 90, "account_stage_reason": "ok"}],
         [{"lead_id": "L-1"}],
         {"bands": [{"band": "55-74", "lift": 1.5}], "gains": [{"depth_pct": 10, "gain_pct": 20}]},
-        {"avg_speed_to_lead_minutes": 12, "sla_breach_rate": 0.1, "load_imbalance": 1},
+        {
+            "avg_speed_to_lead_minutes": 12,
+            "median_speed_to_lead_minutes": 8,
+            "sla_attainment_pct": 90.0,
+            "sla_at_risk_pct": 6.0,
+            "sla_breach_rate_pct": 4.0,
+            "sla_rescued": 2,
+            "clock_label": "Inbound-day speed-to-lead SLA",
+            "load_imbalance": 1,
+        },
         "summary",
     )
     assert "<svg" in html
     assert "Synthetic sample run" in html
+    assert "Snapshot SLA" in html
+    assert "Inbound-day" in html
     assert "http://" not in html
+    assert "font-family: \"Segoe UI\"" in html
 
 
 def test_lead_explanation_includes_routing_trace():

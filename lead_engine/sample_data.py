@@ -147,7 +147,7 @@ def generate_sample_data(out_dir: str | Path, seed: int = 42) -> list[str]:
         for _ in range(contact_count):
             title, seniority, persona = rng.choice(TITLES)
             local = f"{rng.choice(FIRST).lower()}.{rng.choice(LAST).lower()}{lead_n}"
-            created_days = rng.choice([0, 0, 0, 1, 1, 2])
+            created_hours = rng.choice([1, 1, 2, 2, 3, 3, 4, 5, 6, 7, 10, 14])
             lead_id = add_lead(
                 email=f"{local}@{account['domain']}",
                 title=title,
@@ -160,7 +160,7 @@ def generate_sample_data(out_dir: str | Path, seed: int = 42) -> list[str]:
                 revenue_band=account["revenue_band"] if rng.random() > 0.10 else "",
                 region=account["region"],
                 segment=account["segment"],
-                created_at=(AS_OF - timedelta(days=created_days, hours=rng.randint(1, 20))).strftime(
+                created_at=(AS_OF - timedelta(hours=created_hours, minutes=rng.randint(0, 40))).strftime(
                     "%Y-%m-%dT%H:%M:%SZ"
                 ),
             )
@@ -369,13 +369,25 @@ def generate_inbound_day(out_dir: str | Path, leads: list[dict], seed: int = 42)
     """Stamp a synthetic inbound day onto copies of the sample leads."""
     rng = random.Random(seed + 11)
     rows = []
-    day_start = datetime(2026, 12, 15, 8, 0, tzinfo=timezone.utc)
+    day_start = datetime(2026, 12, 15, 14, 0, tzinfo=timezone.utc)
     for lead in leads:
         stamped = dict(lead)
         if lead.get("created_at"):
-            stamped["created_at"] = (day_start + timedelta(minutes=rng.randint(0, 12 * 60))).strftime(
-                "%Y-%m-%dT%H:%M:%SZ"
-            )
+            roll = rng.random()
+            if roll < 0.12:
+                # Early arrivals wait for US East open and create visible at-risk SLA cases.
+                stamped["created_at"] = (
+                    datetime(2026, 12, 15, 10, 15, tzinfo=timezone.utc) + timedelta(minutes=rng.randint(0, 20))
+                ).strftime("%Y-%m-%dT%H:%M:%SZ")
+            elif roll < 0.24:
+                # US East is closed, Pacific is still open: follow-the-sun and SLA rescue can fire.
+                stamped["created_at"] = (
+                    datetime(2026, 12, 15, 22, 10, tzinfo=timezone.utc) + timedelta(minutes=rng.randint(0, 50))
+                ).strftime("%Y-%m-%dT%H:%M:%SZ")
+            else:
+                stamped["created_at"] = (day_start + timedelta(minutes=rng.randint(0, 6 * 60))).strftime(
+                    "%Y-%m-%dT%H:%M:%SZ"
+                )
         rows.append(stamped)
     path = Path(out_dir) / "inbound_day.csv"
     fieldnames = list(leads[0].keys()) if leads else ["lead_id"]

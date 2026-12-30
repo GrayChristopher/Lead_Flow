@@ -301,7 +301,7 @@ def build_summary(leads: list[dict], accounts: list[dict], as_of: datetime) -> s
     lines += ["", "Routing rules"]
     for name, count in rules.most_common():
         lines.append(f"  {name}: {count}")
-    lines += ["", "SLA status"]
+    lines += ["", "Snapshot SLA (hours open at as_of)"]
     for name, count in sla.most_common():
         lines.append(f"  {name}: {count}")
     lines += ["", "Data quality"]

@@ -161,10 +161,15 @@ Helios Freight rolls up to account score 106.42 with 3 engaged contacts, so the 
 ```text
 named-account override for ACC-002: Riley Okonkwo (Named enterprise account, East)
 Riley Okonkwo is eligible
-SLA: 29.0h open vs 4.0h SLA for SAL -> breached
+Snapshot SLA: 6.2h open vs 4.0h SLA for SAL -> breached
 ```
 
-Named-account ownership is preserved on SLA breach. Non-named assignments can re-route. Synthetic lead `L-039` shows that path: personal email, fuzzy match to Cobalt Ledger, MQA floor met, then SLA re-route from Sam Ortiz to Casey Nguyen.
+Named-account ownership is preserved on snapshot SLA breach. Non-named assignments can re-route. Synthetic lead `L-039` shows that path: personal email, fuzzy match to Cobalt Ledger, MQA floor met, then SLA re-route from Sam Ortiz to Casey Nguyen.
+
+Two SLA clocks are reported separately:
+
+- **Snapshot SLA** measures hours open at the as_of timestamp. In the sample run, most sales-ready leads are on track, a few are at risk, and a minority are breached.
+- **Inbound-day SLA** measures speed-to-lead: minutes from arrival to assignment during the simulated day. That clock is the one used for median speed-to-lead and SLA attainment.
 
 Unknown values stay visible. Synthetic lead `L-001` has unknown employee and revenue bands. Those dimensions score 0 and are listed as unknown. They are not filled from the account.
 
@@ -174,15 +179,15 @@ The model is scored against a synthetic historical book of 240 leads with noisy 
 
 ```text
 Leads evaluated: 240
-Opportunity base rate: 0.4875
+Opportunity base rate: 48.8%
 
 Conversion by score band
-  0-39:  rate=0.0897  lift=0.184
-  40-54: rate=0.5657  lift=1.16
-  55-74: rate=0.8475  lift=1.738
-  75+:   rate=1.0     lift=2.051
+  0-39:  rate=9.0%   lift=0.18
+  40-54: rate=56.6%  lift=1.16
+  55-74: rate=84.8%  lift=1.74
+  75+:   rate=100.0% lift=2.05
 
-MQL threshold 55.0: precision=0.8571 recall=0.4615 f1=0.6
+MQL threshold 55.0: precision=85.7% recall=46.2% f1=0.6
 Recommended threshold with precision floor 0.75: 45
 ```
 
@@ -258,24 +263,34 @@ MQA accounts: 7
 
 Stage distribution
   SAL: 5
-  MQA: 22
+  MQA: 21
   MQL: 5
-  Raw: 16
+  Raw: 17
 
 Routing rules
-  account_owner: 16
+  account_owner: 23
   named_account: 11
-  sla_reroute: 10
   nurture: 7
-  round_robin: 2
+  round_robin: 3
+  sla_reroute: 2
   data_quality_review: 2
+
+Snapshot SLA (hours open at as_of)
+  on_track: 23
+  n/a: 17
+  breached: 5
+  at_risk: 3
 ```
 
 Synthetic inbound-day simulation:
 
 ```text
-Average speed-to-lead (minutes): 174.38
-SLA breach rate: 0.125
+Median speed-to-lead: 5 min
+Average speed-to-lead: 76 min
+SLA attainment: 100.0%
+SLA at risk: 3.2%
+SLA breach rate: 0.0%
+SLA rescues: 2
 ```
 
 What-if example: raising the MQL threshold from 55 to 62 and the SAL threshold from 75 to 78 shifts SAL down by 2 and Raw up by 2 on this synthetic book. That is the point of the command. See the stage movement before changing production.
