@@ -10,6 +10,16 @@ Lead scoring and routing engine. Score, match, and route B2B demand with an audi
 
 ![Dashboard hero](docs/report_hero.png)
 
+Synthetic dashboard from the sample run: stage mix, score bands, lift, and owner load.
+
+![Explainable routing for one lead](docs/lead_explanation.png)
+
+L-007 at Helios Freight scores 77.61 from fit and decayed engagement, becomes SAL, and routes to Riley Okonkwo.
+
+![MQA account rollups](docs/mqa_rollups.png)
+
+Seven synthetic accounts clear the MQA score of 88 with at least two engaged contacts.
+
 A config-driven revenue engine for Marketing Operations, Demand Gen, and RevOps. It scores leads, matches them to accounts, qualifies ABM accounts as MQAs, and routes sales-ready records with a written reason for every decision.
 
 All records, conversion rates, lift figures, and SLA results in this repository are **synthetic**. They are not real business results.
